@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>海洋经济学 · 期末交互刷题（第1—13章）</title>
+<style>
+  :root {
+    --bg: #eef6f8;
+    --bg-accent: #e1f0f5;
+    --surface: #ffffff;
+    --surface-alt: #f5fafc;
+    --surface-hover: #e5f3f7;
+    --text: #0c243c;
+    --text-2: #3b556e;
+    --text-muted: #5d7790;
+    --border: #d2e3ea;
+    --primary: #0e7490;
+    --primary-hover: #155e75;
+    --primary-soft: #e0f4f8;
+    --primary-border: #7ec8dc;
+    --multi: #4f46e5;
+    --multi-soft: #eef2ff;
+    --multi-border: #a5b4fc;
+    --judge: #0369a1;
+    --judge-soft: #e0f2fe;
+    --ok: #15803d;
+    --ok-soft: #ecfdf3;
+    --ok-border: #86efac;
+    --bad: #b91c1c;
+    --bad-soft: #fef2f2;
+    --bad-border: #fca5a5;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --warn-border: #fcd34d;
+    --shadow-sm: 0 1px 3px rgba(12, 36, 60, 0.05);
+    --shadow-md: 0 10px 28px rgba(12, 36, 60, 0.08);
+    --radius: 15px;
+    --font-scale: 1;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  [data-theme="dark"] {
+    --bg: #071624;
+    --bg-accent: #0b2033;
+    --surface: #0f2438;
+    --surface-alt: #132c44;
+    --surface-hover: #193753;
+    --text: #ecf6fb;
+    --text-2: #bdd5e6;
+    --text-muted: #84a7c2;
+    --border: #21405c;
+    --primary: #22d3ee;
+    --primary-hover: #67e8f9;
+    --primary-soft: rgba(34, 211, 238, 0.14);
+    --primary-border: rgba(34, 211, 238, 0.42);
+    --multi: #a5b4fc;
+    --multi-soft: rgba(165, 180, 252, 0.15);
+    --multi-border: rgba(165, 180, 252, 0.42);
+    --judge: #7dd3fc;
+    --judge-soft: rgba(125, 211, 252, 0.14);
+    --ok: #4ade80;
+    --ok-soft: rgba(74, 222, 128, 0.12);
+    --ok-border: rgba(74, 222, 128, 0.42);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, 0.13);
+    --bad-border: rgba(248, 113, 113, 0.45);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.12);
+    --warn-border: rgba(251, 191, 36, 0.42);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #eef6f8;
+    background: linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 260px);
+    color: #0c243c;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    min-height: 100vh;
+  }
+
+  body {
+    padding-bottom: calc(96px + var(--safe-bottom));
+  }
+
+  button, textarea {
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+
+  /* Sticky Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #d2e3ea;
+    border-bottom: 1px solid var(--border);
+    padding: calc(10px + var(--safe-top)) 14px 10px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  [data-theme="dark"] .topbar {
+    background: rgba(15, 36, 56, 0.92);
+  }
+
+  .topbar-inner {
+    max-width: 940px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0891b2, #0c4a6e);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(14, 116, 144, 0.28);
+  }
+
+  .brand-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .brand-text p {
+    margin: 0;
+    font-size: 11.5px;
+    color: #5d7790;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tool-btn {
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    background: var(--surface);
+    color: #3b556e;
+    color: var(--text-2);
+    border-radius: 9px;
+    padding: 6px 10px;
+    min-height: 34px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tool-btn:hover {
+    background: #e5f3f7;
+    background: var(--surface-hover);
+  }
+
+  .tool-btn.active {
+    background: #e0f4f8;
+    background: var(--primary-soft);
+    color: #0e7490;
+    color: var(--primary);
+    border-color: #7ec8dc;
+    border-color: var(--primary-border);
+  }
+
+  .tool-btn.danger:hover {
+    color: #b91c1c;
+    color: var(--bad);
+    border-color: #fca5a5;
+    border-color: var(--bad-border);
+    background: #fef2f2;
+    background: var(--bad-soft);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 14px 14px 0;
+  }
+
+  .nojs-banner {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+
+  .js-error-banner {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  /* Stats Panel */
+  .stats-panel {
+    background: #ffffff;
+    background: var(--surface);
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 15px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+  }
+
+  .stats-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 12.5px;
+    color: #5d7790;
+    color: var(--text-muted);
+  }
+
+  .stat-val {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0c243c;
+    color: var(--text);
+  }
+
+  .stat-val.ok { color: #15803d; color: var(--ok); }
+  .stat-val.bad { color: #b91c1c; color: var(--bad); }
+  .stat-val.primary { color: #0e7490; color: var(--primary); }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: #d2e3ea;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0891b2, #06b6d4);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Navigation Controls */
+  .ctrl-card {
+    background: #ffffff;
+    background: var(--surface);
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+
+  .scroll-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ch-tab {
+    flex: 0 0 auto;
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    background: #f5fafc;
+    background: var(--surface-alt);
+    color: #3b556e;
+    color: var(--text-2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .ch-tab:hover {
+    background: #e5f3f7;
+    background: var(--surface-hover);
+  }
+
+  .ch-tab.active {
+    background: #0e7490;
+    background: var(--primary);
+    color: #ffffff;
+    border-color: #0e7490;
+    border-color: var(--primary);
+  }
+
+  [data-theme="dark"] .ch-tab.active {
+    color: #071624;
+  }
+
+  .ch-tab .tab-cnt {
+    opacity: 0.8;
+    font-size: 11.5px;
+    margin-left: 3px;
+    font-weight: 500;
+  }
+
+  .ctrl-divider {
+    height: 1px;
+    background: #d2e3ea;
+    background: var(--border);
+    margin: 9px 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    flex: 0 0 auto;
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    background: var(--surface);
+    color: #3b556e;
+    color: var(--text-2);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .chip.active {
+    background: #e0f4f8;
+    background: var(--primary-soft);
+    color: #0e7490;
+    color: var(--primary);
+    border-color: #7ec8dc;
+    border-color: var(--primary-border);
+    font-weight: 600;
+  }
+
+  .mode-seg {
+    display: inline-flex;
+    background: #f5fafc;
+    background: var(--surface-alt);
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .mode-seg button {
+    border: none;
+    background: transparent;
+    color: #5d7790;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mode-seg button.active {
+    background: #ffffff;
+    background: var(--surface);
+    color: #0e7490;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Question Card */
+  .q-card {
+    background: #ffffff;
+    background: var(--surface);
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 19px 19px 17px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 14px;
+  }
+
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .q-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0c243c;
+    color: var(--text);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .badge-ch {
+    background: #f5fafc;
+    background: var(--surface-alt);
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    color: #3b556e;
+    color: var(--text-2);
+  }
+
+  .badge-type {
+    background: #e0f4f8;
+    background: var(--primary-soft);
+    color: #0e7490;
+    color: var(--primary);
+  }
+
+  .badge-type.multi {
+    background: #eef2ff;
+    background: var(--multi-soft);
+    color: #4f46e5;
+    color: var(--multi);
+  }
+
+  .badge-type.judge {
+    background: #e0f2fe;
+    background: var(--judge-soft);
+    color: #0369a1;
+    color: var(--judge);
+  }
+
+  .badge-type.short {
+    background: #fffbeb;
+    background: var(--warn-soft);
+    color: #b45309;
+    color: var(--warn);
+  }
+
+  .q-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .q-pts {
+    font-size: 12px;
+    color: #5d7790;
+    color: var(--text-muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .star-btn {
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    background: #f5fafc;
+    background: var(--surface-alt);
+    color: #5d7790;
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .star-btn.active {
+    background: #fffbeb;
+    background: var(--warn-soft);
+    border-color: #fcd34d;
+    border-color: var(--warn-border);
+    color: #d97706;
+    color: var(--warn);
+  }
+
+  .q-stem {
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.72;
+    font-weight: 600;
+    color: #0c243c;
+    color: var(--text);
+    margin-bottom: 16px;
+    word-break: break-word;
+  }
+
+  /* Options */
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt-list.judge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .opt-btn, .opt-item {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #d2e3ea;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    background: var(--surface);
+    color: #0c243c;
+    color: var(--text);
+    font-size: calc(15px * var(--font-scale));
+    line-height: 1.5;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+  }
+
+  .opt-list.judge-grid .opt-btn,
+  .opt-list.judge-grid .opt-item {
+    justify-content: center;
+    text-align: center;
+    font-weight: 700;
+    min-height: 56px;
+    gap: 8px;
+  }
+
+  .opt-list.judge-grid .opt-text {
+    flex: 0 1 auto;
+  }
+
+  .opt-btn:hover:not(.locked) {
+    background: #e5f3f7;
+    background: var(--surface-hover);
+    border-color: #7ec8dc;
+    border-color: var(--primary-border);
+  }
+
+  .opt-btn:active:not(.locked) {
+    transform: scale(0.992);
+  }
+
+  .opt-btn.locked {
+    cursor: default;
+  }
+
+  .opt-key {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #f5fafc;
+    background: var(--surface-alt);
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    color: #3b556e;
+    color: var(--text-2);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .opt-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .opt-tag {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Selected (multi-choice pending) */
+  .opt-btn.is-selected {
+    border-color: #4f46e5;
+    border-color: var(--multi);
+    background: #eef2ff;
+    background: var(--multi-soft);
+  }
+
+  .opt-btn.is-selected .opt-key {
+    background: #4f46e5;
+    background: var(--multi);
+    border-color: #4f46e5;
+    border-color: var(--multi);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .opt-btn.is-selected .opt-key {
+    color: #071624;
+  }
+
+  /* Correct */
+  .opt-btn.is-correct {
+    border-color: #86efac;
+    border-color: var(--ok-border);
+    background: #ecfdf3;
+    background: var(--ok-soft);
+  }
+
+  .opt-btn.is-correct .opt-key {
+    background: #15803d;
+    background: var(--ok);
+    border-color: #15803d;
+    border-color: var(--ok);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .opt-btn.is-correct .opt-key {
+    color: #071624;
+  }
+
+  .opt-btn.is-correct .opt-tag {
+    color: #15803d;
+    color: var(--ok);
+  }
+
+  /* Missed (multi-choice) */
+  .opt-btn.is-missed {
+    border-color: #fcd34d;
+    border-color: var(--warn-border);
+    background: #fffbeb;
+    background: var(--warn-soft);
+  }
+
+  .opt-btn.is-missed .opt-key {
+    background: #b45309;
+    background: var(--warn);
+    border-color: #b45309;
+    border-color: var(--warn);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .opt-btn.is-missed .opt-key {
+    color: #071624;
+  }
+
+  .opt-btn.is-missed .opt-tag {
+    color: #b45309;
+    color: var(--warn);
+  }
+
+  /* Wrong */
+  .opt-btn.is-wrong {
+    border-color: #fca5a5;
+    border-color: var(--bad-border);
+    background: #fef2f2;
+    background: var(--bad-soft);
+  }
+
+  .opt-btn.is-wrong .opt-key {
+    background: #b91c1c;
+    background: var(--bad);
+    border-color: #b91c1c;
+    border-color: var(--bad);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .opt-btn.is-wrong .opt-key {
+    color: #071624;
+  }
+
+  .opt-btn.is-wrong .opt-tag {
+    color: #b91c1c;
+    color: var(--bad);
+  }
+
+  /* Multi-choice action bar */
+  .multi-bar {
+    margin-top: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .multi-hint {
+    font-size: 13px;
+    color: #5d7790;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .multi-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Result Banner */
+  .result-banner {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: calc(14px * var(--font-scale));
+  }
+
+  .result-banner.ok {
+    background: #ecfdf3;
+    background: var(--ok-soft);
+    border: 1px solid #86efac;
+    border: 1px solid var(--ok-border);
+    color: #15803d;
+    color: var(--ok);
+  }
+
+  .result-banner.bad {
+    background: #fef2f2;
+    background: var(--bad-soft);
+    border: 1px solid #fca5a5;
+    border: 1px solid var(--bad-border);
+    color: #b91c1c;
+    color: var(--bad);
+  }
+
+  .result-banner.partial {
+    background: #fffbeb;
+    background: var(--warn-soft);
+    border: 1px solid #fcd34d;
+    border: 1px solid var(--warn-border);
+    color: #b45309;
+    color: var(--warn);
+  }
+
+  .result-banner.recite {
+    background: #e0f4f8;
+    background: var(--primary-soft);
+    border: 1px solid #7ec8dc;
+    border: 1px solid var(--primary-border);
+    color: #0e7490;
+    color: var(--primary);
+  }
+
+  .result-content {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .result-main {
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .result-meta {
+    font-size: 12.5px;
+    opacity: 0.92;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  .exp-box {
+    margin-top: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #f5fafc;
+    background: var(--surface-alt);
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    border-left: 4px solid #0e7490;
+    border-left: 4px solid var(--primary);
+    color: #0c243c;
+    color: var(--text);
+    font-size: calc(13.8px * var(--font-scale));
+    line-height: 1.65;
+  }
+
+  .exp-box strong {
+    color: #0e7490;
+    color: var(--primary);
+  }
+
+  /* Short-answer support (ready for future 大题) */
+  .draft-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5d7790;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .draft-box {
+    width: 100%;
+    min-height: 98px;
+    resize: vertical;
+    padding: 12px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #d2e3ea;
+    border: 1.5px solid var(--border);
+    background: #f5fafc;
+    background: var(--surface-alt);
+    color: #0c243c;
+    color: var(--text);
+    font-size: calc(14.5px * var(--font-scale));
+    line-height: 1.65;
+    outline: none;
+  }
+
+  .draft-box:focus {
+    border-color: #0e7490;
+    border-color: var(--primary);
+    background: #ffffff;
+    background: var(--surface);
+  }
+
+  .short-actions {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ans-box {
+    margin-top: 12px;
+    border-radius: 11px;
+    padding: 13px 15px;
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+  }
+
+  .ref-box {
+    background: #e0f4f8;
+    background: var(--primary-soft);
+    border-color: #7ec8dc;
+    border-color: var(--primary-border);
+    border-left: 4px solid #0e7490;
+    border-left: 4px solid var(--primary);
+  }
+
+  .ans-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0e7490;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .ans-body p {
+    margin: 0 0 8px;
+  }
+
+  .ans-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid #d2e3ea;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    background: var(--surface);
+    color: #0c243c;
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 16px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #e5f3f7;
+    background: var(--surface-hover);
+  }
+
+  .btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: #0e7490;
+    background: var(--primary);
+    border-color: #0e7490;
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .btn-primary {
+    color: #071624;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #155e75;
+    background: var(--primary-hover);
+    border-color: #155e75;
+    border-color: var(--primary-hover);
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+
+  .btn-ok-active {
+    background: #ecfdf3;
+    background: var(--ok-soft);
+    border-color: #86efac;
+    border-color: var(--ok-border);
+    color: #15803d;
+    color: var(--ok);
+  }
+
+  .btn-warn-active {
+    background: #fffbeb;
+    background: var(--warn-soft);
+    border-color: #fcd34d;
+    border-color: var(--warn-border);
+    color: #b45309;
+    color: var(--warn);
+  }
+
+  /* Native details fallback */
+  .fb-details {
+    margin-top: 12px;
+  }
+
+  .fb-summary {
+    list-style: none;
+    display: inline-flex;
+    user-select: none;
+  }
+
+  .fb-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .fb-ans {
+    margin-top: 10px;
+    padding: 11px 14px;
+    background: #ecfdf3;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #0c243c;
+  }
+
+  .fb-ans p {
+    margin: 3px 0;
+  }
+
+  .fb-exp {
+    color: #3b556e;
+    font-size: 13.5px;
+  }
+
+  /* Chapter headers in list mode */
+  .ch-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 4px;
+    margin: 18px 0 8px;
+    border-bottom: 2px solid #0e7490;
+    border-bottom: 2px solid var(--primary);
+  }
+
+  .ch-header:first-child {
+    margin-top: 4px;
+  }
+
+  .ch-header h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #0c243c;
+    color: var(--text);
+  }
+
+  .ch-header span {
+    font-size: 12px;
+    color: #5d7790;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Empty state */
+  .empty-state {
+    background: #ffffff;
+    background: var(--surface);
+    border: 1px dashed #d2e3ea;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 36px 20px;
+    text-align: center;
+    color: #5d7790;
+    color: var(--text-muted);
+  }
+
+  .empty-state h3 {
+    margin: 0 0 6px;
+    color: #0c243c;
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  /* Bottom Sticky Nav */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid #d2e3ea;
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + var(--safe-bottom));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  [data-theme="dark"] .bottom-nav {
+    background: rgba(15, 36, 56, 0.96);
+  }
+
+  .bottom-nav-inner {
+    max-width: 940px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-prev, .nav-next {
+    min-width: 96px;
+  }
+
+  .nav-sheet-btn {
+    flex: 1 1 auto;
+    max-width: 240px;
+    font-size: 13.5px;
+  }
+
+  .fab-sheet {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + var(--safe-bottom));
+    z-index: 35;
+    box-shadow: 0 6px 20px rgba(14, 116, 144, 0.35);
+    border-radius: 999px;
+    padding: 11px 18px;
+    display: none;
+  }
+
+  /* Drawer Modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(7, 22, 36, 0.52);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .backdrop.open {
+    display: flex;
+  }
+
+  .drawer {
+    width: 100%;
+    max-width: 760px;
+    max-height: 82vh;
+    background: #ffffff;
+    background: var(--surface);
+    border-radius: 18px 18px 0 0;
+    padding: 16px 16px calc(20px + var(--safe-bottom));
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .drawer-head h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: #5d7790;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .dot.ok { background: #15803d; background: var(--ok); }
+  .dot.bad { background: #b91c1c; background: var(--bad); }
+  .dot.warn { background: #b45309; background: var(--warn); }
+  .dot.todo { background: #cbd5e1; background: var(--border); }
+
+  .sheet-scroll {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+    gap: 8px;
+  }
+
+  .sheet-cell {
+    height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid #d2e3ea;
+    border: 1.5px solid var(--border);
+    background: #f5fafc;
+    background: var(--surface-alt);
+    color: #3b556e;
+    color: var(--text-2);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+  }
+
+  .sheet-cell small {
+    font-size: 9.5px;
+    font-weight: 500;
+    opacity: 0.78;
+  }
+
+  .sheet-cell.ok {
+    background: #ecfdf3;
+    background: var(--ok-soft);
+    border-color: #86efac;
+    border-color: var(--ok-border);
+    color: #15803d;
+    color: var(--ok);
+  }
+
+  .sheet-cell.bad {
+    background: #fef2f2;
+    background: var(--bad-soft);
+    border-color: #fca5a5;
+    border-color: var(--bad-border);
+    color: #b91c1c;
+    color: var(--bad);
+  }
+
+  .sheet-cell.warn {
+    background: #fffbeb;
+    background: var(--warn-soft);
+    border-color: #fcd34d;
+    border-color: var(--warn-border);
+    color: #b45309;
+    color: var(--warn);
+  }
+
+  .sheet-cell.current {
+    box-shadow: 0 0 0 2.5px #0e7490;
+    box-shadow: 0 0 0 2.5px var(--primary);
+  }
+
+  /* Confirm Modal */
+  .modal-card {
+    width: calc(100% - 32px);
+    max-width: 380px;
+    margin: auto;
+    background: #ffffff;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-card h3 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+  }
+
+  .modal-card p {
+    margin: 0 0 18px;
+    font-size: 13.5px;
+    color: #3b556e;
+    color: var(--text-2);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: calc(70px + var(--safe-top));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0c243c;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 0.95;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #5d7790;
+    color: var(--text-muted);
+    padding: 16px 10px 8px;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 600px) {
+    .q-card {
+      padding: 15px 14px 14px;
+    }
+    .stats-grid {
+      gap: 6px 12px;
+    }
+    .stat-val {
+      font-size: 15.5px;
+    }
+    .brand-text p {
+      font-size: 11px;
+    }
+    .opt-list.judge-grid {
+      gap: 9px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/>
+          <path d="M2 17c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/>
+          <path d="M6 8c1.5-2 3-2 4.5 0s3 2 4.5 0 2-1.5 3-1"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>海洋经济学 · 期末刷题</h1>
+        <p>第 1—13 章（不含第 7 章）· 91 题（单选 39 · 多选 23 · 判断 29）</p>
+      </div>
+    </div>
+    <div class="top-actions" id="topActions">
+      <button type="button" class="tool-btn" id="btnRecite" title="直接展开全部答案用于快速背诵">背题</button>
+      <button type="button" class="tool-btn" id="btnShuffle" title="打乱当前题目顺序">乱序</button>
+      <button type="button" class="tool-btn" id="btnAutoNext" title="单选/判断答对后自动跳到下一题">自动下一题</button>
+      <button type="button" class="tool-btn" id="btnFont" title="调整字号">A</button>
+      <button type="button" class="tool-btn" id="btnTheme" title="切换浅色/深色主题">深色</button>
+      <button type="button" class="tool-btn danger" id="btnReset" title="清空当前作答记录">重置</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="nojs-banner" id="noJsBanner">
+    当前预览环境未运行交互脚本，已自动切换为<strong>离线静态背题模式</strong>（点击每题下方「显示正确答案」即可查看）。如需即选即判、自动统计正确率与进度保存，请将本文件下载并用 <strong>Safari / Chrome / Edge</strong> 等浏览器打开。
+  </div>
+
+  <div id="jsErrorHost"></div>
+
+  <section class="stats-panel" id="statsPanel" style="display:none;">
+    <div class="stats-grid">
+      <div class="stat-item">已作答 <span class="stat-val primary" id="statDone">0 / 91</span></div>
+      <div class="stat-item">正确率 <span class="stat-val ok" id="statAcc">--</span></div>
+      <div class="stat-item">当前错题 <span class="stat-val bad" id="statWrong">0</span></div>
+      <div class="stat-item">收藏 <span class="stat-val" id="statStar">0</span></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </section>
+
+  <section class="ctrl-card" id="ctrlCard" style="display:none;">
+    <div class="scroll-row" id="chapterTabs"></div>
+    <div class="ctrl-divider"></div>
+    <div class="filter-bar">
+      <div class="scroll-row" id="filterChips" style="flex:1 1 auto;"></div>
+      <div class="mode-seg" id="modeSeg">
+        <button type="button" data-mode="single" class="active">逐题刷题</button>
+        <button type="button" data-mode="list">整章浏览</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="quizArea">
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">中国最早提出“海洋经济”这一概念的学者是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">何宏权、程福祜</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">于光远、许涤新</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">徐质斌、孙斌</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">杨金森、许启望</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p><p class="fb-exp"><strong>解析：</strong>1978年全国哲学社会科学规划会议上，于光远、许涤新提出建立海洋经济新学科。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">标志着近代海洋经济开始的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">工业革命后机器系统的使用</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">19世纪后期大规模全球海洋调查和探险</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">二战后电子技术的迅猛发展</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">“海洋经济”概念的提出</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p><p class="fb-exp"><strong>解析：</strong>19世纪后期大规模全球海洋调查和探险标志近代海洋经济开始；A只是“提供可能性”，C属现代阶段。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">2003年国务院文件《全国海洋经济发展规划纲要》将海洋经济界定为（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">人类开发利用海洋资源过程中的生产经营管理活动的总称</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">开发利用海洋的各类产业及其相关活动的总和</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">产品投入产出、需求供给与海洋相关的经济活动总称</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">人类开发利用海洋资源而形成的各种经济关系的总和</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p><p class="fb-exp"><strong>解析：</strong>A出自国家标准《海洋学术语——海洋资源学》（送审稿），D为本书自定义。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">阐述客观事物“是怎样”的经济学研究方法称为（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">规范研究</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">实证研究</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">均衡分析</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">比较静态分析</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p><p class="fb-exp"><strong>解析：</strong>“是怎样”为实证研究；“应该怎样”为规范研究。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">本书所概括的海洋经济特点包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">整体性、综合性</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">公共性、区域性</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">高技术性、关联性</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">复杂性、高风险性</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">垄断性、封闭性</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p><p class="fb-exp"><strong>解析：</strong>八项特点：整体性、综合性、公共性、区域性、高技术性、关联性、复杂性、高风险性；E为干扰项。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋经济学的中观研究主要包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">生产要素的有效结合方式</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋产业的布局安排</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋资源开发与管理</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海洋经济宏观战略分析</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">资本要素配置与运营</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABC</strong></p><p class="fb-exp"><strong>解析：</strong>D属宏观研究，E属微观研究（资本要素配置与运营）。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋经济学的主要研究方法有（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">马克思主义政治经济学的研究方法</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">西方经济学的研究方法</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">哲学与系统论方法</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">数学与经济模型方法</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">单纯的自然科学实验方法</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p><p class="fb-exp"><strong>解析：</strong>第三节列四类方法；E不在课件所列方法之列。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋经济学就是海洋渔业经济学。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p><p class="fb-exp"><strong>解析：</strong>海洋渔业经济学是海洋部门经济学，是重要组成部分但不能等同。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 9 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">广义海洋经济是指直接的海洋产业，也称海洋产业经济。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p><p class="fb-exp"><strong>解析：</strong>广义=直接+间接海洋产业；狭义才是直接海洋产业（海洋产业经济）。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 10 题</span><span class="badge badge-ch">第一章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋经济学的宏观研究侧重从总量而非结构角度研讨一国海洋经济的总体增长与发展问题。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p><p class="fb-exp"><strong>解析：</strong>宏观研究“从总量（而非结构）角度”，结构与区域机制在中观层次解释。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">1494年，葡萄牙与西班牙在罗马教皇主持下签订《托德西利亚斯条约》，瓜分世界以（ ）为界。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">教皇子午线</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">本初子午线</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">赤道</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">佛得角群岛</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：A</strong></p><p class="fb-exp"><strong>解析：</strong>以佛得角群岛以西2200海里处的教皇子午线为界：界东属葡萄牙，界西属西班牙。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">乾隆二十二年（1757年）清政府下令“一口通商”，四大海关仅保留（ ）一处。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">厦门</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">宁波</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">广州</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">上海</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p><p class="fb-exp"><strong>解析：</strong>四大海关原为广州、厦门、宁波、上海；“一口通商”后仅留广东一处，此后100年间十三行向清政府提供40%的关税收入。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">1947年，世界上第一座近海石油平台诞生于（ ），标志着世界海洋经济由以渔业和运输业为主向更高级的海洋资源利用与开发转变。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">墨西哥</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">美国</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">英国</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">挪威</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：A</strong></p><p class="fb-exp"><strong>解析：</strong>1947年第一座近海石油平台在墨西哥诞生；1965年第一口深达193米油井钻探标志海洋石油勘探进入深海。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">横穿巴拿马地峡、连接太平洋和大西洋，被誉为世界七大工程奇迹之一“世界桥梁”的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">苏伊士运河</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">巴拿马运河</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">基尔运河</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">克拉地峡运河</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p><p class="fb-exp"><strong>解析：</strong>巴拿马运河由美国建造，1914年通航，现由巴拿马共和国拥有和管理，属水闸式运河；克拉地峡运河尚在规划中。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">大航海与殖民时代早期海洋经济的特点包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">重商主义</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">殖民扩张成为常态</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">不对等贸易与贸易失衡</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">推动了欧洲的工业革命</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">奉行和平对等的自由贸易</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p><p class="fb-exp"><strong>解析：</strong>四特点：重商主义；殖民扩张成为常态；不对等贸易与贸易失衡；推动欧洲工业革命。E与史实相反。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">下列关于荷兰东印度公司的表述中，属于课件所述“历史事实”的有（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">全民集资开展殖民贸易</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">殖民印度尼西亚，屠杀当地居民、贩卖奴隶</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">对不同族群分而治之，制造民族分裂</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">商船设计合理，仅为商用，没有装载武器</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">凭借资本主义精神与精打细算的品格在大国竞争中胜出</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABC</strong></p><p class="fb-exp"><strong>解析：</strong>D、E均为央视纪录片的美化说法，课件指出其与“殖民掠夺、屠杀、贩卖奴隶”的历史事实相悖。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">“一带一路”倡议提出的“五通”举措包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">政策沟通</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">设施联通</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">贸易畅通</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">货币流通</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">民心相通</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCDE</strong></p><p class="fb-exp"><strong>解析：</strong>“五通”：政策沟通、设施联通、贸易畅通、货币流通、民心相通，五项全选。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海上运输占当今全球贸易量的90%。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p><p class="fb-exp"><strong>解析：</strong>课件“补充知识：世界重要航线”指出海上运输占当今全球90%的贸易量，亚欧航线承载全球至少30%的航运货物量。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 9 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">纵观历史，第一次海洋经济发展浪潮诞生了英帝国，第二次浪潮则使美国成为目前世界“霸主”，其中海洋经济和制海权起到了相当重要的作用。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p><p class="fb-exp"><strong>解析：</strong>课件“概述”：第一次浪潮诞生英帝国；第二次浪潮使美国成为“霸主”，海洋经济与制海权相互促进、不可偏废。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 10 题</span><span class="badge badge-ch">第二章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">按照课件所述，荷兰东印度公司的商船设计合理、仅为商用、没有装载武器，这体现了其和平贸易的性质。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p><p class="fb-exp"><strong>解析：</strong>“商船仅为商用、没有装载武器”是纪录片说法而非历史事实，荷兰东印度公司实为军事组织和殖民机器，以掠夺手段牟利。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">20世纪50年代中期为日本规划产业结构、提出“收入弹性基准”和“生产率上升率基准”两条基准的经济学家是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">筱原三代平</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">赫希曼</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">罗斯托</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">梅多斯</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：A</strong></p><p class="fb-exp"><strong>解析：</strong>筱原三代平提出“筱原两基准”：收入弹性基准（需求角度）与生产率上升率基准（供给角度），是同一问题的两个方面。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">认为“价值起源于效用，效用是价值的源泉，是形成价值的必要条件”，有用性是自然资源具有价值的前提和必要条件的理论是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">使用价值论</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">效用价值论</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">稀缺价值论</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">垄断价值论</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p><p class="fb-exp"><strong>解析：</strong>效用价值论：效用是价值的源泉；使用价值论认为非劳动创造的自然资源不具有价值；稀缺性是价值存在的充分条件。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">科斯定理表明，只要产权明确、并且交易成本为零或很小，则无论产权赋予哪一方，市场均衡的最终结果都是有效率的。该定理的提出者、1991年诺贝尔经济学奖获得者是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">庇古</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">萨缪尔森</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">罗纳德·科斯</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">亚当·斯密</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p><p class="fb-exp"><strong>解析：</strong>罗纳德·科斯，新制度经济学鼻祖，1991年获诺贝尔经济学奖；庇古提出的是用税收矫正外部性的“庇古税”。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">可持续发展作为一种注重长远发展的经济增长模式，最初提出于（ ）年，指既满足当代人的需求，又不损害后代人满足其需求的发展。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">1962</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">1972</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">1987</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">1992</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p><p class="fb-exp"><strong>解析：</strong>可持续发展概念最初于1972年提出；核心定义为“既满足当代人的需求，又不对后代人满足其自身需求的能力构成危害的发展”。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">高效率的产权结构应具有的主要特征包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">普遍性</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">排他性</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">可转让性</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">强制性</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">公益性</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p><p class="fb-exp"><strong>解析：</strong>产权四特征：普遍性（明确拥有主体）、排他性（排他使用与收益）、可转让性（可处置转让）、强制性（受法律保护）；E为干扰项。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">现实中导致市场失灵的情况包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">垄断</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">外部性</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">公共产品（公共资源）</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">完全竞争</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">信息完全</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABC</strong></p><p class="fb-exp"><strong>解析：</strong>课件列出的市场失灵原因：垄断、外部性、公共产品（含公共资源）；D恰是市场实现社会福利最大化的前提，E是完全竞争的条件之一。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">政府对外部性的治理措施包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">使用税收与补贴（如庇古税）</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">促使企业合并</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">明确界定产权（如科斯定理）</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">价格管制</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">制定反垄断法</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABC</strong></p><p class="fb-exp"><strong>解析：</strong>外部性治理三措施：税收与补贴、促使企业合并、明确界定产权；D、E属于政府对垄断的干预措施。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">资金配置是资源配置的核心。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p><p class="fb-exp"><strong>解析：</strong>课件明确“资金配置是资源配置的核心”；资源配置效率含宏观（社会）与微观（生产单位）两个层面。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 9 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">公共资源具有竞争性和非排他性，许多人共同使用一种稀缺资源往往会导致过度使用，哈丁在《公地的悲剧》中描述的正是这种情形。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p><p class="fb-exp"><strong>解析：</strong>公共资源=竞争性+非排他性（对应“公地悲剧”）；纯公共物品=非竞争性+非排他性（如国防）；俱乐部物品=非竞争性+排他性。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 10 题</span><span class="badge badge-ch">第三章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">市场配置资源方式能够自行解决经济的外部效应问题。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p><p class="fb-exp"><strong>解析：</strong>市场配置的局限之一就是“不能解决经济的外部效应问题”，此外还包括难以解决长期发展战略和宏观总量与结构调节问题，故需政府干预。</p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">下列关于海洋经济资源概念的表述，正确的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海洋经济资源仅指海洋中天然生成的物质资源</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋经济资源是从事海洋经济活动所必需的各种物质条件及非物质条件，可分为海洋自然资源和海洋社会资源</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋经济资源等同于海洋社会资源，不包括海洋自然资源</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海洋经济资源仅指海水中的化学资源</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">按利用程度和限度不同划分，海洋资源可分为（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海洋自然资源和海洋社会资源</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋物质资源和海洋非物质资源</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">耗竭性资源和非耗竭性资源</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海岸带资源和深海与大洋资源</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">耗竭性资源按其可再生性进一步划分，不包括下列哪一类（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">可再生性资源</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">有限可再生性资源</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">不可再生性资源</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">非耗竭性资源</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：D</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">市场是海洋资源配置的两种基本手段之一，其资源分配主要是通过（ ）实现的。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">政府职能部门预先制定的规划和行政指令</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">价格杠杆和供求关系的双重作用</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">行政命令的直接、统一和强制性分配</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">行政计划指标与配额管理</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">下列属于海洋自然资源基本特征的有（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">流动性</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">公共性（包括国家性与国际性）</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">空间立体性</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">有限性和脆弱性</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">生物多样性优于陆地</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">排他性强，易于明确划归个人所有</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCDE</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋社会资源是海洋经济发展的决定因素，主要包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海洋劳动者</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋资本</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋科学技术</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海洋管理与信息</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">海底油气资源</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">海水化学资源</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">关于海洋资源配置的两种基本手段，下列表述正确的有（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">市场调节被称为一只“看不见的手”</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">市场手段主要通过价格杠杆和供求关系的双重作用实现资源分配</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">行政手段通过政府职能部门预先制定规划、运用行政指令进行直接、统一和强制性的分配</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">绝对的市场手段和绝对的行政手段在海洋资源配置中都是不可取的</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">行政手段主要依靠价格杠杆自发调节资源分配</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">按海洋资源的根本特质划分，海洋资源可分为海洋自然资源和海洋社会资源。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 9 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">按利用程度和限度划分，耗竭性资源仅指不可再生性资源，可再生性资源不属于耗竭性资源。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 10 题</span><span class="badge badge-ch">第四章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">市场配置手段可以实现海洋资源的最大价值，行政配置手段可以实现海洋资源的合理利用；海洋资源配置应坚持市场导向与政府调控相结合。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋产业亦称“海洋开发产业”，是海洋经济的载体和表现形式。下列关于海洋产业基本内涵的表述，不正确的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海洋产业是涉海性的人类活动</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋产业是在开发各类海洋资源基础上逐步形成和发展起来的</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋产业是静态的，一旦形成就不再变化</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海洋产业是动态的，有其自身的发展变化规律</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">按产业开发技术进步程度划分，海洋产业可分为（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">传统海洋产业、新兴海洋产业及未来海洋产业</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">第一产业、第二产业和第三产业</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋产业和海洋相关产业</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">基础产业和基础设施产业</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：A</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">下列不属于海洋渔业生产特点的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">受自然条件影响大</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">产品不宜长期保存</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">生产场地分散性</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">经营低收益性</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：D</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">从海洋产业结构演变规律看，构成海洋经济发展的四大支柱产业是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海洋油气、滨海旅游、海洋渔业和海洋交通运输业</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋捕捞、海盐业、海洋运输和海滨砂矿业</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋生物医药、海水淡化、海洋能和深海采矿业</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海洋船舶、海工装备、海洋化工和滨海旅游业</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：A</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋产业的涉海性主要表现在（ ）等方面。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">直接从海洋中获取产品的生产和服务</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">直接从海洋中获取产品的一次加工生产和服务</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">直接应用于海洋和海洋开发活动的产品生产和服务</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">利用海水和海洋空间作为生产过程基本要素所进行的生产和服务</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">与海洋密切相关的科学研究、教育、社会服务和管理</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">与海洋资源无关的内陆加工贸易活动</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCDE</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">当前我国海洋捕捞业存在的突出问题有（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">捕捞强度过大，渔业资源严重衰退</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">休渔制度仍有许多问题</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">远洋渔业装备和重大技术研究严重落后</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">渔民转产转业难度大，有关政策和措施难以落实</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">海水养殖病害问题突出</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">水产品加工品种单一，以鲜销为主</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋新兴产业主要包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海水利用业</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋生物医药业</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋能利用业</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">深海采矿业</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">海洋交通运输业</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">滨海旅游业</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋交通运输业利用海洋空间，但不从海洋环境中提取任何物质；生产过程中不产生新的产品，但使货物和旅客的位置发生变化。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 9 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">根据《联合国海洋法公约》，国际海底区域及其资源为全人类共同继承财产，由国际海底管理局代表全人类进行管理。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 10 题</span><span class="badge badge-ch">第五章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">与陆地开采相比，海洋油气开发具有“大投资、高技术、高风险、低收益”的特点。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">下列关于海洋区域经济概念的表述，正确的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">区域只有客观性，不具有动态性</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">海洋区域经济是在一定的海洋地理单元的空间基础上形成的海洋经济体系</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋区域经济仅指海岸带区域经济</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">区域经济学作为独立科学形成于1826年</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">从领海基线量起不超过200海里，法律地位既不属于领海也不属于公海、而是自成一类的区域是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">领海</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">毗连区</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">专属经济区</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">大陆架</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海岸带由三个基本单元组成，下列不属于其中的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海岸（潮上带）</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">潮间带</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">水下岸坡（潮下带）</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">大陆架</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：D</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">根据《联合国海洋法公约》，下列关于公海的表述正确的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">公海包括国家的领海、内水和专属经济区</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">任何国家都可对公海行使管辖权</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">公海应只用于和平目的，各国行使自由不得侵害别国的权利和利益</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">公海面积约占全球海洋总面积的36%</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">《全国海洋功能区划（2011—2020年）》划定的主要海洋功能区包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">港口航运区</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">旅游区</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海洋保护区</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">保留区</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">沿海城市建设区</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">航空飞行区</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海岸带的自然与环境特点主要有（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海陆资源密集</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">地理位置优越</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">生态环境脆弱</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海陆资源贫乏</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">生态环境稳定不易受干扰</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABC</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海岛经济开发类型包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">完全综合开发型</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">重点专业开发型</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">陆岛联合开发型</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">岛岛联合开发型</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">内陆辐射开发型</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">完全自给开发型</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海岛是划分内水、领海及其他管辖海域的重要标志，并与毗邻海域共同构成国家领土的重要组成部分，同时对国家发展和国家安全具有重要意义。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 9 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">河口三角洲生态系统稳定、抗干扰能力强，因而环境承载力较强。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 10 题</span><span class="badge badge-ch">第六章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋区域经济发展规划的根本目标是促进海洋资源、经济、生态环境健康和协调发展。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋环境系统是由四个子系统构成的有机统一体，它们是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">岩石圈、水圈、大气圈、生物圈</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">大气圈、海水圈、近岸土壤及底土圈、生物圈</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">大气圈、海水圈、生物圈、经济圈</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海水圈、底土圈、生物圈、行政圈</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">按照环境经济学理论，环境经济再生产不包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">人口再生产</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">物质资料再生产</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">精神产品再生产</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">金融再生产</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：D</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">我国实现海洋环境资源资产化管理的核心在于（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">扩大海洋资源开发规模</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">完善资源的产权问题</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">提高海域使用金征收标准</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">全面实行资源免费使用</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">庇古税主张通过政府干预消除负外部效应，其理论基础是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">存在价值论</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">外部性理论</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">劳动价值论</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">效用价值论</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">下列属于海洋环境价值评估方法中“直接市场法”的有（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">机会成本法</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">市场价值法</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">人力资本法</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">防护费用法</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">调查评价法</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABC</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋环境资源资产化管理的目标包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">经济效益评价真实化</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">国有资产所有权实心化</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">资源产权权能流动化</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">资源再生产循环良性化</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">环境污染零容忍化</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">资源无偿使用化</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">涉海建设项目环境影响评价的一般流程包括（ ）等步骤。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">准备工作</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">环境影响预测与评价</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">环境影响评价报告</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">项目竣工验收</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">项目融资安排</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABC</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋环境系统与经济系统通过物质、能量和信息的交换相互耦合，人类处于核心和主体地位，环境与经济同属一个大系统。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 9 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">若NPVE2＞0，表明有环保措施时项目总体环境影响净现值为正，该项目有利于促进生态环境改善和发展。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 10 题</span><span class="badge badge-ch">第八章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">10 分</span></div><div class="q-stem">海洋排污权交易思想源于1968年戴尔斯，按“污染者付费”原则，排污权应当无偿分配给排污者。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第九章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">14.2 分</span></div><div class="q-stem">海洋国防经济学是一门以经济学为工具，主要研究下列哪类问题的学科？（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海洋环境保护与污染治理技术</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">与海洋国防有关的资源配置、收入分配、经济增长和稳定性等问题</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">海上作战指挥与舰艇战术运用</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">海洋生物资源的增养殖与病害防治</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第九章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">14.3 分</span></div><div class="q-stem">海洋国防生产是指制造海上武器装备及其他海上防务产品的活动，其显著特点是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">批量大、成本低、通用性强</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">批量小、成本高、专用性强</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">批量大、成本高、专用性强</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">批量小、成本低、通用性强</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第九章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">14.3 分</span></div><div class="q-stem">“海权论”的奠基人及其1890年出版的传世名著分别是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">马汉，《海权对历史的影响（1660—1783）》</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">克劳塞维茨，《战争论》</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">杜威，《海权与世界强权》</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">马汉，《联合国海洋法公约》</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：A</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第九章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">14.3 分</span></div><div class="q-stem">根据1982年《海洋法公约》，“公海”是指（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">领海以外并邻接领海、宽度从基线量起不超过200海里的区域</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">各国内水、领海、群岛水域和专属经济区以外不受任何国家主权管辖和支配的海洋部分</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">国家管辖范围以外的海床、洋底及其底土</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">受潮汐涨落影响的潮间带及其两侧一定范围的陆地和浅海</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第九章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">14.3 分</span></div><div class="q-stem">海洋国防经济资源可分为人力资源、物力资源、财力资源、科技资源和教育资源；其中人力资源是国家海上武装力量的基础，科技资源的多寡直接影响海洋国防科技力量的强弱。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第九章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">14.3 分</span></div><div class="q-stem">经过改革开放30多年发展，中国海洋科技总体水平已经领先科技发达的海洋国家10—15年，高新科技领域同样处于领先地位。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第九章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">14.3 分</span></div><div class="q-stem">当前世界海洋权益斗争呈现出新特点：对海洋的争夺和控制由过去以实现军事目的为主变为以谋求经济利益为主，由争夺战略海区和战略通道为主变为争夺岛屿、海域和海洋资源为主。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">关于产权的内涵，下列说法正确的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">产权就是财产所有权，二者完全等同</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">产权的核心是财产所有权，是法定主体对财产拥有的占有权、使用权、收益权和处分权的总和</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">收益权是指通过出租、出售、赠与等方式把财产权利让渡给他人的权利</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">产权只包括私人产权和公共产权两种类型</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">下列不属于海域使用权基本特征的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">派生性</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">从属性</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">有偿性</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">独立性</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：D</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">海洋经济效益评价的“五性分析法”中，用于观察海洋经济单位在一定时期内偿债能力状况的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">收益性分析</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">流动性分析</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">安全性分析</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">成长性分析</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">在技术条件不变和其他生产要素投入水平固定的情况下，增加某一生产要素投入量所获得的边际报酬表现出先递增后递减的趋势，这一现象被称为（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">边际均衡原理</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">边际资源报酬递减规律</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">生产要素替代论</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">生产要素平衡论</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">合理界定海洋资源产权必须遵循的基本原则包括（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">反映一定所有制的性质和要求</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">以国家政治和法律制度为依据</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">效率至上原则</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">公平原则</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">成本最小化原则</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">完全自由化原则</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCD</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">海洋国内社会劳动生产率是指一定时期内海洋生产总值与全国涉海就业人数之比；海洋国内单位能耗产出率是指一定时期内海洋生产总值与能源消耗总量之比，其中各种能源需折算成标准煤。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 7 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">海洋经济效益评价中的因素分析法也称比重分析法，它通过计算某项经济指标中各组成部分占总体的比重来分析内容构成的变化，从而区分主要矛盾和次要矛盾。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 8 题</span><span class="badge badge-ch">第十+十一章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">12.5 分</span></div><div class="q-stem">科斯定理所指的只是一种静态的、双头的博弈格局，一旦参与人增加，该方法并不能很好地解决外部性问题，因此完全采用产权经济学派的手段解决海洋资源开发利用中的市场失灵不是现实的选择。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 1 题</span><span class="badge badge-ch">第十二+十三章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">16.6 分</span></div><div class="q-stem">区域经济一体化的诸多类型中，成员国之间采取共同的关税及对外贸易政策的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">特惠关税区</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">自由贸易区</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">关税同盟</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">共同市场</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：C</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 2 题</span><span class="badge badge-ch">第十二+十三章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">16.6 分</span></div><div class="q-stem">1994年11月16日《联合国海洋法公约》正式生效，标志着（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">第一次海洋分割开始</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">国际海洋新秩序开始建立</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">公海自由原则最终确立</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">区域经济一体化浪潮兴起</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：B</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 3 题</span><span class="badge badge-ch">第十二+十三章</span><span class="badge badge-type">单选题</span></div><span class="q-pts">16.7 分</span></div><div class="q-stem">海洋经济发展的基本特征中，从资源或空间利用角度指明了海洋经济发展与一般经济发展的区别、具有首要标识意义的是（ ）。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">涉海性</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">经济性</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">全局性</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">趋势性</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：A</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 4 题</span><span class="badge badge-ch">第十二+十三章</span><span class="badge badge-type multi">多选题</span></div><span class="q-pts">16.7 分</span></div><div class="q-stem">影响海洋经济增长的主要因素包括（ ）等。</div><div class="opt-list"><div class="opt-item"><span class="opt-key">A</span><span class="opt-text">海洋自然资源基础</span></div><div class="opt-item"><span class="opt-key">B</span><span class="opt-text">涉海经济基础</span></div><div class="opt-item"><span class="opt-key">C</span><span class="opt-text">涉海科技水平</span></div><div class="opt-item"><span class="opt-key">D</span><span class="opt-text">涉海人力资本</span></div><div class="opt-item"><span class="opt-key">E</span><span class="opt-text">涉海政策导向</span></div><div class="opt-item"><span class="opt-key">F</span><span class="opt-text">涉海投资</span></div><div class="opt-item"><span class="opt-key">G</span><span class="opt-text">海洋灾害保险的覆盖范围</span></div><div class="opt-item"><span class="opt-key">H</span><span class="opt-text">海洋资源价格评估的频次</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：ABCDEF</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 5 题</span><span class="badge badge-ch">第十二+十三章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">16.7 分</span></div><div class="q-stem">从国际海洋秩序的几次变迁可以看出，每一次变迁都反映着以扩大沿海国家海洋管辖权、缩小公海范围为特征的事实，各国都在力图保护并扩大自己的海洋权益。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：对</strong></p></div></details></article>
+<article class="q-card fb-card"><div class="q-head"><div class="q-badges"><span class="q-num">第 6 题</span><span class="badge badge-ch">第十二+十三章</span><span class="badge badge-type judge">判断题</span></div><span class="q-pts">16.7 分</span></div><div class="q-stem">海洋经济发展的涉海性是指评判海洋经济发展最终应以经济价值为基准，而不是以社会价值或自然价值为基准。（ ）</div><div class="opt-list"><div class="opt-item"><span class="opt-text">对</span></div><div class="opt-item"><span class="opt-text">错</span></div></div><details class="fb-details"><summary class="btn btn-primary fb-summary">显示正确答案</summary><div class="fb-ans"><p><strong>正确答案：错</strong></p></div></details></article>
+  </div>
+
+  <div class="footer-note">
+    单选/判断点击选项立刻出答案 · 多选题支持勾选后「提交答案」或点击「显示答案」 · 原 10 份作业未包含第 7 章及大题（引擎已预留大题显隐答案按钮支持）<br>
+    零外部依赖 · 纯本地离线可用 · 电脑端快捷键：A–H / 1–8 选选项，Enter 提交多选，← / → 切题，S 收藏
+  </div>
+</main>
+
+<nav class="bottom-nav" id="bottomNav" style="display:none;">
+  <div class="bottom-nav-inner">
+    <button type="button" class="btn nav-prev" id="btnPrev">← 上一题</button>
+    <button type="button" class="btn nav-sheet-btn" id="btnOpenSheet">答题卡 <span id="navPos">1 / 91</span></button>
+    <button type="button" class="btn btn-primary nav-next" id="btnNext">下一题 →</button>
+  </div>
+</nav>
+
+<button type="button" class="btn btn-primary fab-sheet" id="fabSheet">答题卡</button>
+
+<!-- Sheet Drawer -->
+<div class="backdrop" id="sheetBackdrop">
+  <div class="drawer" role="dialog" aria-label="答题卡">
+    <div class="drawer-head">
+      <h3 id="sheetTitle">答题卡</h3>
+      <button type="button" class="tool-btn" id="btnCloseSheet">关闭</button>
+    </div>
+    <div class="legend">
+      <span><i class="dot ok"></i> 正确 / 已掌握</span>
+      <span><i class="dot bad"></i> 错误</span>
+      <span><i class="dot warn"></i> 漏选 / 需再背</span>
+      <span><i class="dot todo"></i> 未作答</span>
+    </div>
+    <div class="sheet-scroll">
+      <div class="sheet-grid" id="sheetGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="backdrop" id="confirmBackdrop">
+  <div class="modal-card" role="dialog" aria-label="确认操作">
+    <h3 id="confirmTitle">确认清空记录？</h3>
+    <p id="confirmMsg">将清空所有作答记录，此操作不可撤销。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-sm" id="btnConfirmCancel">取消</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btnConfirmOk">确认清空</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  try {
+    var CHAPTERS = [{"id": 1, "short": "第一章", "title": "第一章 · 海洋经济学导论", "origTitle": "海洋经济学第一章", "origScore": "100分", "count": 10}, {"id": 2, "short": "第二章", "title": "第二章 · 海洋经济发展简史", "origTitle": "第二章作业", "origScore": "100分", "count": 10}, {"id": 3, "short": "第三章", "title": "第三章 · 海洋经济学基础理论", "origTitle": "第三章作业", "origScore": "100分", "count": 10}, {"id": 4, "short": "第四章", "title": "第四章 · 海洋资源经济", "origTitle": "第四章 海洋资源经济", "origScore": "100分", "count": 10}, {"id": 5, "short": "第五章", "title": "第五章 · 海洋产业经济", "origTitle": "第五章 海洋产业经济", "origScore": "100分", "count": 10}, {"id": 6, "short": "第六章", "title": "第六章 · 海洋区域经济", "origTitle": "第六章 海洋区域经济", "origScore": "100分", "count": 10}, {"id": 8, "short": "第八章", "title": "第八章 · 海洋环境经济学", "origTitle": "第八章 海洋环境经济学", "origScore": "100分", "count": 10}, {"id": 9, "short": "第九章", "title": "第九章 · 海洋国防经济", "origTitle": "第九章 海洋国防经济", "origScore": "100分", "count": 7}, {"id": 10, "short": "第十+十一章", "title": "第十章+第十一章 · 海洋产权与海洋经济效益", "origTitle": "第十章+第十一章", "origScore": "100分", "count": 8}, {"id": 12, "short": "第十二+十三章", "title": "第十二+十三章 · 国际海洋秩序与海洋经济发展", "origTitle": "第十二+十三章", "origScore": "100分", "count": 6}];
+    var QUESTIONS = [{"id": "1-1", "ch": 1, "no": 1, "type": "single", "points": 10, "stem": "中国最早提出“海洋经济”这一概念的学者是（ ）。", "options": [{"k": "A", "t": "何宏权、程福祜"}, {"k": "B", "t": "于光远、许涤新"}, {"k": "C", "t": "徐质斌、孙斌"}, {"k": "D", "t": "杨金森、许启望"}], "answer": "B", "exp": "1978年全国哲学社会科学规划会议上，于光远、许涤新提出建立海洋经济新学科。"}, {"id": "1-2", "ch": 1, "no": 2, "type": "single", "points": 10, "stem": "标志着近代海洋经济开始的是（ ）。", "options": [{"k": "A", "t": "工业革命后机器系统的使用"}, {"k": "B", "t": "19世纪后期大规模全球海洋调查和探险"}, {"k": "C", "t": "二战后电子技术的迅猛发展"}, {"k": "D", "t": "“海洋经济”概念的提出"}], "answer": "B", "exp": "19世纪后期大规模全球海洋调查和探险标志近代海洋经济开始；A只是“提供可能性”，C属现代阶段。"}, {"id": "1-3", "ch": 1, "no": 3, "type": "single", "points": 10, "stem": "2003年国务院文件《全国海洋经济发展规划纲要》将海洋经济界定为（ ）。", "options": [{"k": "A", "t": "人类开发利用海洋资源过程中的生产经营管理活动的总称"}, {"k": "B", "t": "开发利用海洋的各类产业及其相关活动的总和"}, {"k": "C", "t": "产品投入产出、需求供给与海洋相关的经济活动总称"}, {"k": "D", "t": "人类开发利用海洋资源而形成的各种经济关系的总和"}], "answer": "B", "exp": "A出自国家标准《海洋学术语——海洋资源学》（送审稿），D为本书自定义。"}, {"id": "1-4", "ch": 1, "no": 4, "type": "single", "points": 10, "stem": "阐述客观事物“是怎样”的经济学研究方法称为（ ）。", "options": [{"k": "A", "t": "规范研究"}, {"k": "B", "t": "实证研究"}, {"k": "C", "t": "均衡分析"}, {"k": "D", "t": "比较静态分析"}], "answer": "B", "exp": "“是怎样”为实证研究；“应该怎样”为规范研究。"}, {"id": "1-5", "ch": 1, "no": 5, "type": "multi", "points": 10, "stem": "本书所概括的海洋经济特点包括（ ）。", "options": [{"k": "A", "t": "整体性、综合性"}, {"k": "B", "t": "公共性、区域性"}, {"k": "C", "t": "高技术性、关联性"}, {"k": "D", "t": "复杂性、高风险性"}, {"k": "E", "t": "垄断性、封闭性"}], "answer": "ABCD", "exp": "八项特点：整体性、综合性、公共性、区域性、高技术性、关联性、复杂性、高风险性；E为干扰项。"}, {"id": "1-6", "ch": 1, "no": 6, "type": "multi", "points": 10, "stem": "海洋经济学的中观研究主要包括（ ）。", "options": [{"k": "A", "t": "生产要素的有效结合方式"}, {"k": "B", "t": "海洋产业的布局安排"}, {"k": "C", "t": "海洋资源开发与管理"}, {"k": "D", "t": "海洋经济宏观战略分析"}, {"k": "E", "t": "资本要素配置与运营"}], "answer": "ABC", "exp": "D属宏观研究，E属微观研究（资本要素配置与运营）。"}, {"id": "1-7", "ch": 1, "no": 7, "type": "multi", "points": 10, "stem": "海洋经济学的主要研究方法有（ ）。", "options": [{"k": "A", "t": "马克思主义政治经济学的研究方法"}, {"k": "B", "t": "西方经济学的研究方法"}, {"k": "C", "t": "哲学与系统论方法"}, {"k": "D", "t": "数学与经济模型方法"}, {"k": "E", "t": "单纯的自然科学实验方法"}], "answer": "ABCD", "exp": "第三节列四类方法；E不在课件所列方法之列。"}, {"id": "1-8", "ch": 1, "no": 8, "type": "judge", "points": 10, "stem": "海洋经济学就是海洋渔业经济学。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": "海洋渔业经济学是海洋部门经济学，是重要组成部分但不能等同。"}, {"id": "1-9", "ch": 1, "no": 9, "type": "judge", "points": 10, "stem": "广义海洋经济是指直接的海洋产业，也称海洋产业经济。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": "广义=直接+间接海洋产业；狭义才是直接海洋产业（海洋产业经济）。"}, {"id": "1-10", "ch": 1, "no": 10, "type": "judge", "points": 10, "stem": "海洋经济学的宏观研究侧重从总量而非结构角度研讨一国海洋经济的总体增长与发展问题。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": "宏观研究“从总量（而非结构）角度”，结构与区域机制在中观层次解释。"}, {"id": "2-1", "ch": 2, "no": 1, "type": "single", "points": 10, "stem": "1494年，葡萄牙与西班牙在罗马教皇主持下签订《托德西利亚斯条约》，瓜分世界以（ ）为界。", "options": [{"k": "A", "t": "教皇子午线"}, {"k": "B", "t": "本初子午线"}, {"k": "C", "t": "赤道"}, {"k": "D", "t": "佛得角群岛"}], "answer": "A", "exp": "以佛得角群岛以西2200海里处的教皇子午线为界：界东属葡萄牙，界西属西班牙。"}, {"id": "2-2", "ch": 2, "no": 2, "type": "single", "points": 10, "stem": "乾隆二十二年（1757年）清政府下令“一口通商”，四大海关仅保留（ ）一处。", "options": [{"k": "A", "t": "厦门"}, {"k": "B", "t": "宁波"}, {"k": "C", "t": "广州"}, {"k": "D", "t": "上海"}], "answer": "C", "exp": "四大海关原为广州、厦门、宁波、上海；“一口通商”后仅留广东一处，此后100年间十三行向清政府提供40%的关税收入。"}, {"id": "2-3", "ch": 2, "no": 3, "type": "single", "points": 10, "stem": "1947年，世界上第一座近海石油平台诞生于（ ），标志着世界海洋经济由以渔业和运输业为主向更高级的海洋资源利用与开发转变。", "options": [{"k": "A", "t": "墨西哥"}, {"k": "B", "t": "美国"}, {"k": "C", "t": "英国"}, {"k": "D", "t": "挪威"}], "answer": "A", "exp": "1947年第一座近海石油平台在墨西哥诞生；1965年第一口深达193米油井钻探标志海洋石油勘探进入深海。"}, {"id": "2-4", "ch": 2, "no": 4, "type": "single", "points": 10, "stem": "横穿巴拿马地峡、连接太平洋和大西洋，被誉为世界七大工程奇迹之一“世界桥梁”的是（ ）。", "options": [{"k": "A", "t": "苏伊士运河"}, {"k": "B", "t": "巴拿马运河"}, {"k": "C", "t": "基尔运河"}, {"k": "D", "t": "克拉地峡运河"}], "answer": "B", "exp": "巴拿马运河由美国建造，1914年通航，现由巴拿马共和国拥有和管理，属水闸式运河；克拉地峡运河尚在规划中。"}, {"id": "2-5", "ch": 2, "no": 5, "type": "multi", "points": 10, "stem": "大航海与殖民时代早期海洋经济的特点包括（ ）。", "options": [{"k": "A", "t": "重商主义"}, {"k": "B", "t": "殖民扩张成为常态"}, {"k": "C", "t": "不对等贸易与贸易失衡"}, {"k": "D", "t": "推动了欧洲的工业革命"}, {"k": "E", "t": "奉行和平对等的自由贸易"}], "answer": "ABCD", "exp": "四特点：重商主义；殖民扩张成为常态；不对等贸易与贸易失衡；推动欧洲工业革命。E与史实相反。"}, {"id": "2-6", "ch": 2, "no": 6, "type": "multi", "points": 10, "stem": "下列关于荷兰东印度公司的表述中，属于课件所述“历史事实”的有（ ）。", "options": [{"k": "A", "t": "全民集资开展殖民贸易"}, {"k": "B", "t": "殖民印度尼西亚，屠杀当地居民、贩卖奴隶"}, {"k": "C", "t": "对不同族群分而治之，制造民族分裂"}, {"k": "D", "t": "商船设计合理，仅为商用，没有装载武器"}, {"k": "E", "t": "凭借资本主义精神与精打细算的品格在大国竞争中胜出"}], "answer": "ABC", "exp": "D、E均为央视纪录片的美化说法，课件指出其与“殖民掠夺、屠杀、贩卖奴隶”的历史事实相悖。"}, {"id": "2-7", "ch": 2, "no": 7, "type": "multi", "points": 10, "stem": "“一带一路”倡议提出的“五通”举措包括（ ）。", "options": [{"k": "A", "t": "政策沟通"}, {"k": "B", "t": "设施联通"}, {"k": "C", "t": "贸易畅通"}, {"k": "D", "t": "货币流通"}, {"k": "E", "t": "民心相通"}], "answer": "ABCDE", "exp": "“五通”：政策沟通、设施联通、贸易畅通、货币流通、民心相通，五项全选。"}, {"id": "2-8", "ch": 2, "no": 8, "type": "judge", "points": 10, "stem": "海上运输占当今全球贸易量的90%。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": "课件“补充知识：世界重要航线”指出海上运输占当今全球90%的贸易量，亚欧航线承载全球至少30%的航运货物量。"}, {"id": "2-9", "ch": 2, "no": 9, "type": "judge", "points": 10, "stem": "纵观历史，第一次海洋经济发展浪潮诞生了英帝国，第二次浪潮则使美国成为目前世界“霸主”，其中海洋经济和制海权起到了相当重要的作用。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": "课件“概述”：第一次浪潮诞生英帝国；第二次浪潮使美国成为“霸主”，海洋经济与制海权相互促进、不可偏废。"}, {"id": "2-10", "ch": 2, "no": 10, "type": "judge", "points": 10, "stem": "按照课件所述，荷兰东印度公司的商船设计合理、仅为商用、没有装载武器，这体现了其和平贸易的性质。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": "“商船仅为商用、没有装载武器”是纪录片说法而非历史事实，荷兰东印度公司实为军事组织和殖民机器，以掠夺手段牟利。"}, {"id": "3-1", "ch": 3, "no": 1, "type": "single", "points": 10, "stem": "20世纪50年代中期为日本规划产业结构、提出“收入弹性基准”和“生产率上升率基准”两条基准的经济学家是（ ）。", "options": [{"k": "A", "t": "筱原三代平"}, {"k": "B", "t": "赫希曼"}, {"k": "C", "t": "罗斯托"}, {"k": "D", "t": "梅多斯"}], "answer": "A", "exp": "筱原三代平提出“筱原两基准”：收入弹性基准（需求角度）与生产率上升率基准（供给角度），是同一问题的两个方面。"}, {"id": "3-2", "ch": 3, "no": 2, "type": "single", "points": 10, "stem": "认为“价值起源于效用，效用是价值的源泉，是形成价值的必要条件”，有用性是自然资源具有价值的前提和必要条件的理论是（ ）。", "options": [{"k": "A", "t": "使用价值论"}, {"k": "B", "t": "效用价值论"}, {"k": "C", "t": "稀缺价值论"}, {"k": "D", "t": "垄断价值论"}], "answer": "B", "exp": "效用价值论：效用是价值的源泉；使用价值论认为非劳动创造的自然资源不具有价值；稀缺性是价值存在的充分条件。"}, {"id": "3-3", "ch": 3, "no": 3, "type": "single", "points": 10, "stem": "科斯定理表明，只要产权明确、并且交易成本为零或很小，则无论产权赋予哪一方，市场均衡的最终结果都是有效率的。该定理的提出者、1991年诺贝尔经济学奖获得者是（ ）。", "options": [{"k": "A", "t": "庇古"}, {"k": "B", "t": "萨缪尔森"}, {"k": "C", "t": "罗纳德·科斯"}, {"k": "D", "t": "亚当·斯密"}], "answer": "C", "exp": "罗纳德·科斯，新制度经济学鼻祖，1991年获诺贝尔经济学奖；庇古提出的是用税收矫正外部性的“庇古税”。"}, {"id": "3-4", "ch": 3, "no": 4, "type": "single", "points": 10, "stem": "可持续发展作为一种注重长远发展的经济增长模式，最初提出于（ ）年，指既满足当代人的需求，又不损害后代人满足其需求的发展。", "options": [{"k": "A", "t": "1962"}, {"k": "B", "t": "1972"}, {"k": "C", "t": "1987"}, {"k": "D", "t": "1992"}], "answer": "B", "exp": "可持续发展概念最初于1972年提出；核心定义为“既满足当代人的需求，又不对后代人满足其自身需求的能力构成危害的发展”。"}, {"id": "3-5", "ch": 3, "no": 5, "type": "multi", "points": 10, "stem": "高效率的产权结构应具有的主要特征包括（ ）。", "options": [{"k": "A", "t": "普遍性"}, {"k": "B", "t": "排他性"}, {"k": "C", "t": "可转让性"}, {"k": "D", "t": "强制性"}, {"k": "E", "t": "公益性"}], "answer": "ABCD", "exp": "产权四特征：普遍性（明确拥有主体）、排他性（排他使用与收益）、可转让性（可处置转让）、强制性（受法律保护）；E为干扰项。"}, {"id": "3-6", "ch": 3, "no": 6, "type": "multi", "points": 10, "stem": "现实中导致市场失灵的情况包括（ ）。", "options": [{"k": "A", "t": "垄断"}, {"k": "B", "t": "外部性"}, {"k": "C", "t": "公共产品（公共资源）"}, {"k": "D", "t": "完全竞争"}, {"k": "E", "t": "信息完全"}], "answer": "ABC", "exp": "课件列出的市场失灵原因：垄断、外部性、公共产品（含公共资源）；D恰是市场实现社会福利最大化的前提，E是完全竞争的条件之一。"}, {"id": "3-7", "ch": 3, "no": 7, "type": "multi", "points": 10, "stem": "政府对外部性的治理措施包括（ ）。", "options": [{"k": "A", "t": "使用税收与补贴（如庇古税）"}, {"k": "B", "t": "促使企业合并"}, {"k": "C", "t": "明确界定产权（如科斯定理）"}, {"k": "D", "t": "价格管制"}, {"k": "E", "t": "制定反垄断法"}], "answer": "ABC", "exp": "外部性治理三措施：税收与补贴、促使企业合并、明确界定产权；D、E属于政府对垄断的干预措施。"}, {"id": "3-8", "ch": 3, "no": 8, "type": "judge", "points": 10, "stem": "资金配置是资源配置的核心。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": "课件明确“资金配置是资源配置的核心”；资源配置效率含宏观（社会）与微观（生产单位）两个层面。"}, {"id": "3-9", "ch": 3, "no": 9, "type": "judge", "points": 10, "stem": "公共资源具有竞争性和非排他性，许多人共同使用一种稀缺资源往往会导致过度使用，哈丁在《公地的悲剧》中描述的正是这种情形。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": "公共资源=竞争性+非排他性（对应“公地悲剧”）；纯公共物品=非竞争性+非排他性（如国防）；俱乐部物品=非竞争性+排他性。"}, {"id": "3-10", "ch": 3, "no": 10, "type": "judge", "points": 10, "stem": "市场配置资源方式能够自行解决经济的外部效应问题。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": "市场配置的局限之一就是“不能解决经济的外部效应问题”，此外还包括难以解决长期发展战略和宏观总量与结构调节问题，故需政府干预。"}, {"id": "4-1", "ch": 4, "no": 1, "type": "single", "points": 10, "stem": "下列关于海洋经济资源概念的表述，正确的是（ ）。", "options": [{"k": "A", "t": "海洋经济资源仅指海洋中天然生成的物质资源"}, {"k": "B", "t": "海洋经济资源是从事海洋经济活动所必需的各种物质条件及非物质条件，可分为海洋自然资源和海洋社会资源"}, {"k": "C", "t": "海洋经济资源等同于海洋社会资源，不包括海洋自然资源"}, {"k": "D", "t": "海洋经济资源仅指海水中的化学资源"}], "answer": "B", "exp": ""}, {"id": "4-2", "ch": 4, "no": 2, "type": "single", "points": 10, "stem": "按利用程度和限度不同划分，海洋资源可分为（ ）。", "options": [{"k": "A", "t": "海洋自然资源和海洋社会资源"}, {"k": "B", "t": "海洋物质资源和海洋非物质资源"}, {"k": "C", "t": "耗竭性资源和非耗竭性资源"}, {"k": "D", "t": "海岸带资源和深海与大洋资源"}], "answer": "C", "exp": ""}, {"id": "4-3", "ch": 4, "no": 3, "type": "single", "points": 10, "stem": "耗竭性资源按其可再生性进一步划分，不包括下列哪一类（ ）。", "options": [{"k": "A", "t": "可再生性资源"}, {"k": "B", "t": "有限可再生性资源"}, {"k": "C", "t": "不可再生性资源"}, {"k": "D", "t": "非耗竭性资源"}], "answer": "D", "exp": ""}, {"id": "4-4", "ch": 4, "no": 4, "type": "single", "points": 10, "stem": "市场是海洋资源配置的两种基本手段之一，其资源分配主要是通过（ ）实现的。", "options": [{"k": "A", "t": "政府职能部门预先制定的规划和行政指令"}, {"k": "B", "t": "价格杠杆和供求关系的双重作用"}, {"k": "C", "t": "行政命令的直接、统一和强制性分配"}, {"k": "D", "t": "行政计划指标与配额管理"}], "answer": "B", "exp": ""}, {"id": "4-5", "ch": 4, "no": 5, "type": "multi", "points": 10, "stem": "下列属于海洋自然资源基本特征的有（ ）。", "options": [{"k": "A", "t": "流动性"}, {"k": "B", "t": "公共性（包括国家性与国际性）"}, {"k": "C", "t": "空间立体性"}, {"k": "D", "t": "有限性和脆弱性"}, {"k": "E", "t": "生物多样性优于陆地"}, {"k": "F", "t": "排他性强，易于明确划归个人所有"}], "answer": "ABCDE", "exp": ""}, {"id": "4-6", "ch": 4, "no": 6, "type": "multi", "points": 10, "stem": "海洋社会资源是海洋经济发展的决定因素，主要包括（ ）。", "options": [{"k": "A", "t": "海洋劳动者"}, {"k": "B", "t": "海洋资本"}, {"k": "C", "t": "海洋科学技术"}, {"k": "D", "t": "海洋管理与信息"}, {"k": "E", "t": "海底油气资源"}, {"k": "F", "t": "海水化学资源"}], "answer": "ABCD", "exp": ""}, {"id": "4-7", "ch": 4, "no": 7, "type": "multi", "points": 10, "stem": "关于海洋资源配置的两种基本手段，下列表述正确的有（ ）。", "options": [{"k": "A", "t": "市场调节被称为一只“看不见的手”"}, {"k": "B", "t": "市场手段主要通过价格杠杆和供求关系的双重作用实现资源分配"}, {"k": "C", "t": "行政手段通过政府职能部门预先制定规划、运用行政指令进行直接、统一和强制性的分配"}, {"k": "D", "t": "绝对的市场手段和绝对的行政手段在海洋资源配置中都是不可取的"}, {"k": "E", "t": "行政手段主要依靠价格杠杆自发调节资源分配"}], "answer": "ABCD", "exp": ""}, {"id": "4-8", "ch": 4, "no": 8, "type": "judge", "points": 10, "stem": "按海洋资源的根本特质划分，海洋资源可分为海洋自然资源和海洋社会资源。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "4-9", "ch": 4, "no": 9, "type": "judge", "points": 10, "stem": "按利用程度和限度划分，耗竭性资源仅指不可再生性资源，可再生性资源不属于耗竭性资源。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": ""}, {"id": "4-10", "ch": 4, "no": 10, "type": "judge", "points": 10, "stem": "市场配置手段可以实现海洋资源的最大价值，行政配置手段可以实现海洋资源的合理利用；海洋资源配置应坚持市场导向与政府调控相结合。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "5-1", "ch": 5, "no": 1, "type": "single", "points": 10, "stem": "海洋产业亦称“海洋开发产业”，是海洋经济的载体和表现形式。下列关于海洋产业基本内涵的表述，不正确的是（ ）。", "options": [{"k": "A", "t": "海洋产业是涉海性的人类活动"}, {"k": "B", "t": "海洋产业是在开发各类海洋资源基础上逐步形成和发展起来的"}, {"k": "C", "t": "海洋产业是静态的，一旦形成就不再变化"}, {"k": "D", "t": "海洋产业是动态的，有其自身的发展变化规律"}], "answer": "C", "exp": ""}, {"id": "5-2", "ch": 5, "no": 2, "type": "single", "points": 10, "stem": "按产业开发技术进步程度划分，海洋产业可分为（ ）。", "options": [{"k": "A", "t": "传统海洋产业、新兴海洋产业及未来海洋产业"}, {"k": "B", "t": "第一产业、第二产业和第三产业"}, {"k": "C", "t": "海洋产业和海洋相关产业"}, {"k": "D", "t": "基础产业和基础设施产业"}], "answer": "A", "exp": ""}, {"id": "5-3", "ch": 5, "no": 3, "type": "single", "points": 10, "stem": "下列不属于海洋渔业生产特点的是（ ）。", "options": [{"k": "A", "t": "受自然条件影响大"}, {"k": "B", "t": "产品不宜长期保存"}, {"k": "C", "t": "生产场地分散性"}, {"k": "D", "t": "经营低收益性"}], "answer": "D", "exp": ""}, {"id": "5-4", "ch": 5, "no": 4, "type": "single", "points": 10, "stem": "从海洋产业结构演变规律看，构成海洋经济发展的四大支柱产业是（ ）。", "options": [{"k": "A", "t": "海洋油气、滨海旅游、海洋渔业和海洋交通运输业"}, {"k": "B", "t": "海洋捕捞、海盐业、海洋运输和海滨砂矿业"}, {"k": "C", "t": "海洋生物医药、海水淡化、海洋能和深海采矿业"}, {"k": "D", "t": "海洋船舶、海工装备、海洋化工和滨海旅游业"}], "answer": "A", "exp": ""}, {"id": "5-5", "ch": 5, "no": 5, "type": "multi", "points": 10, "stem": "海洋产业的涉海性主要表现在（ ）等方面。", "options": [{"k": "A", "t": "直接从海洋中获取产品的生产和服务"}, {"k": "B", "t": "直接从海洋中获取产品的一次加工生产和服务"}, {"k": "C", "t": "直接应用于海洋和海洋开发活动的产品生产和服务"}, {"k": "D", "t": "利用海水和海洋空间作为生产过程基本要素所进行的生产和服务"}, {"k": "E", "t": "与海洋密切相关的科学研究、教育、社会服务和管理"}, {"k": "F", "t": "与海洋资源无关的内陆加工贸易活动"}], "answer": "ABCDE", "exp": ""}, {"id": "5-6", "ch": 5, "no": 6, "type": "multi", "points": 10, "stem": "当前我国海洋捕捞业存在的突出问题有（ ）。", "options": [{"k": "A", "t": "捕捞强度过大，渔业资源严重衰退"}, {"k": "B", "t": "休渔制度仍有许多问题"}, {"k": "C", "t": "远洋渔业装备和重大技术研究严重落后"}, {"k": "D", "t": "渔民转产转业难度大，有关政策和措施难以落实"}, {"k": "E", "t": "海水养殖病害问题突出"}, {"k": "F", "t": "水产品加工品种单一，以鲜销为主"}], "answer": "ABCD", "exp": ""}, {"id": "5-7", "ch": 5, "no": 7, "type": "multi", "points": 10, "stem": "海洋新兴产业主要包括（ ）。", "options": [{"k": "A", "t": "海水利用业"}, {"k": "B", "t": "海洋生物医药业"}, {"k": "C", "t": "海洋能利用业"}, {"k": "D", "t": "深海采矿业"}, {"k": "E", "t": "海洋交通运输业"}, {"k": "F", "t": "滨海旅游业"}], "answer": "ABCD", "exp": ""}, {"id": "5-8", "ch": 5, "no": 8, "type": "judge", "points": 10, "stem": "海洋交通运输业利用海洋空间，但不从海洋环境中提取任何物质；生产过程中不产生新的产品，但使货物和旅客的位置发生变化。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "5-9", "ch": 5, "no": 9, "type": "judge", "points": 10, "stem": "根据《联合国海洋法公约》，国际海底区域及其资源为全人类共同继承财产，由国际海底管理局代表全人类进行管理。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "5-10", "ch": 5, "no": 10, "type": "judge", "points": 10, "stem": "与陆地开采相比，海洋油气开发具有“大投资、高技术、高风险、低收益”的特点。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": ""}, {"id": "6-1", "ch": 6, "no": 1, "type": "single", "points": 10, "stem": "下列关于海洋区域经济概念的表述，正确的是（ ）。", "options": [{"k": "A", "t": "区域只有客观性，不具有动态性"}, {"k": "B", "t": "海洋区域经济是在一定的海洋地理单元的空间基础上形成的海洋经济体系"}, {"k": "C", "t": "海洋区域经济仅指海岸带区域经济"}, {"k": "D", "t": "区域经济学作为独立科学形成于1826年"}], "answer": "B", "exp": ""}, {"id": "6-2", "ch": 6, "no": 2, "type": "single", "points": 10, "stem": "从领海基线量起不超过200海里，法律地位既不属于领海也不属于公海、而是自成一类的区域是（ ）。", "options": [{"k": "A", "t": "领海"}, {"k": "B", "t": "毗连区"}, {"k": "C", "t": "专属经济区"}, {"k": "D", "t": "大陆架"}], "answer": "C", "exp": ""}, {"id": "6-3", "ch": 6, "no": 3, "type": "single", "points": 10, "stem": "海岸带由三个基本单元组成，下列不属于其中的是（ ）。", "options": [{"k": "A", "t": "海岸（潮上带）"}, {"k": "B", "t": "潮间带"}, {"k": "C", "t": "水下岸坡（潮下带）"}, {"k": "D", "t": "大陆架"}], "answer": "D", "exp": ""}, {"id": "6-4", "ch": 6, "no": 4, "type": "single", "points": 10, "stem": "根据《联合国海洋法公约》，下列关于公海的表述正确的是（ ）。", "options": [{"k": "A", "t": "公海包括国家的领海、内水和专属经济区"}, {"k": "B", "t": "任何国家都可对公海行使管辖权"}, {"k": "C", "t": "公海应只用于和平目的，各国行使自由不得侵害别国的权利和利益"}, {"k": "D", "t": "公海面积约占全球海洋总面积的36%"}], "answer": "C", "exp": ""}, {"id": "6-5", "ch": 6, "no": 5, "type": "multi", "points": 10, "stem": "《全国海洋功能区划（2011—2020年）》划定的主要海洋功能区包括（ ）。", "options": [{"k": "A", "t": "港口航运区"}, {"k": "B", "t": "旅游区"}, {"k": "C", "t": "海洋保护区"}, {"k": "D", "t": "保留区"}, {"k": "E", "t": "沿海城市建设区"}, {"k": "F", "t": "航空飞行区"}], "answer": "ABCD", "exp": ""}, {"id": "6-6", "ch": 6, "no": 6, "type": "multi", "points": 10, "stem": "海岸带的自然与环境特点主要有（ ）。", "options": [{"k": "A", "t": "海陆资源密集"}, {"k": "B", "t": "地理位置优越"}, {"k": "C", "t": "生态环境脆弱"}, {"k": "D", "t": "海陆资源贫乏"}, {"k": "E", "t": "生态环境稳定不易受干扰"}], "answer": "ABC", "exp": ""}, {"id": "6-7", "ch": 6, "no": 7, "type": "multi", "points": 10, "stem": "海岛经济开发类型包括（ ）。", "options": [{"k": "A", "t": "完全综合开发型"}, {"k": "B", "t": "重点专业开发型"}, {"k": "C", "t": "陆岛联合开发型"}, {"k": "D", "t": "岛岛联合开发型"}, {"k": "E", "t": "内陆辐射开发型"}, {"k": "F", "t": "完全自给开发型"}], "answer": "ABCD", "exp": ""}, {"id": "6-8", "ch": 6, "no": 8, "type": "judge", "points": 10, "stem": "海岛是划分内水、领海及其他管辖海域的重要标志，并与毗邻海域共同构成国家领土的重要组成部分，同时对国家发展和国家安全具有重要意义。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "6-9", "ch": 6, "no": 9, "type": "judge", "points": 10, "stem": "河口三角洲生态系统稳定、抗干扰能力强，因而环境承载力较强。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": ""}, {"id": "6-10", "ch": 6, "no": 10, "type": "judge", "points": 10, "stem": "海洋区域经济发展规划的根本目标是促进海洋资源、经济、生态环境健康和协调发展。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "8-1", "ch": 8, "no": 1, "type": "single", "points": 10, "stem": "海洋环境系统是由四个子系统构成的有机统一体，它们是（ ）。", "options": [{"k": "A", "t": "岩石圈、水圈、大气圈、生物圈"}, {"k": "B", "t": "大气圈、海水圈、近岸土壤及底土圈、生物圈"}, {"k": "C", "t": "大气圈、海水圈、生物圈、经济圈"}, {"k": "D", "t": "海水圈、底土圈、生物圈、行政圈"}], "answer": "B", "exp": ""}, {"id": "8-2", "ch": 8, "no": 2, "type": "single", "points": 10, "stem": "按照环境经济学理论，环境经济再生产不包括（ ）。", "options": [{"k": "A", "t": "人口再生产"}, {"k": "B", "t": "物质资料再生产"}, {"k": "C", "t": "精神产品再生产"}, {"k": "D", "t": "金融再生产"}], "answer": "D", "exp": ""}, {"id": "8-3", "ch": 8, "no": 3, "type": "single", "points": 10, "stem": "我国实现海洋环境资源资产化管理的核心在于（ ）。", "options": [{"k": "A", "t": "扩大海洋资源开发规模"}, {"k": "B", "t": "完善资源的产权问题"}, {"k": "C", "t": "提高海域使用金征收标准"}, {"k": "D", "t": "全面实行资源免费使用"}], "answer": "B", "exp": ""}, {"id": "8-4", "ch": 8, "no": 4, "type": "single", "points": 10, "stem": "庇古税主张通过政府干预消除负外部效应，其理论基础是（ ）。", "options": [{"k": "A", "t": "存在价值论"}, {"k": "B", "t": "外部性理论"}, {"k": "C", "t": "劳动价值论"}, {"k": "D", "t": "效用价值论"}], "answer": "B", "exp": ""}, {"id": "8-5", "ch": 8, "no": 5, "type": "multi", "points": 10, "stem": "下列属于海洋环境价值评估方法中“直接市场法”的有（ ）。", "options": [{"k": "A", "t": "机会成本法"}, {"k": "B", "t": "市场价值法"}, {"k": "C", "t": "人力资本法"}, {"k": "D", "t": "防护费用法"}, {"k": "E", "t": "调查评价法"}], "answer": "ABC", "exp": ""}, {"id": "8-6", "ch": 8, "no": 6, "type": "multi", "points": 10, "stem": "海洋环境资源资产化管理的目标包括（ ）。", "options": [{"k": "A", "t": "经济效益评价真实化"}, {"k": "B", "t": "国有资产所有权实心化"}, {"k": "C", "t": "资源产权权能流动化"}, {"k": "D", "t": "资源再生产循环良性化"}, {"k": "E", "t": "环境污染零容忍化"}, {"k": "F", "t": "资源无偿使用化"}], "answer": "ABCD", "exp": ""}, {"id": "8-7", "ch": 8, "no": 7, "type": "multi", "points": 10, "stem": "涉海建设项目环境影响评价的一般流程包括（ ）等步骤。", "options": [{"k": "A", "t": "准备工作"}, {"k": "B", "t": "环境影响预测与评价"}, {"k": "C", "t": "环境影响评价报告"}, {"k": "D", "t": "项目竣工验收"}, {"k": "E", "t": "项目融资安排"}], "answer": "ABC", "exp": ""}, {"id": "8-8", "ch": 8, "no": 8, "type": "judge", "points": 10, "stem": "海洋环境系统与经济系统通过物质、能量和信息的交换相互耦合，人类处于核心和主体地位，环境与经济同属一个大系统。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "8-9", "ch": 8, "no": 9, "type": "judge", "points": 10, "stem": "若NPVE2＞0，表明有环保措施时项目总体环境影响净现值为正，该项目有利于促进生态环境改善和发展。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "8-10", "ch": 8, "no": 10, "type": "judge", "points": 10, "stem": "海洋排污权交易思想源于1968年戴尔斯，按“污染者付费”原则，排污权应当无偿分配给排污者。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": ""}, {"id": "9-1", "ch": 9, "no": 1, "type": "single", "points": 14.2, "stem": "海洋国防经济学是一门以经济学为工具，主要研究下列哪类问题的学科？（ ）", "options": [{"k": "A", "t": "海洋环境保护与污染治理技术"}, {"k": "B", "t": "与海洋国防有关的资源配置、收入分配、经济增长和稳定性等问题"}, {"k": "C", "t": "海上作战指挥与舰艇战术运用"}, {"k": "D", "t": "海洋生物资源的增养殖与病害防治"}], "answer": "B", "exp": ""}, {"id": "9-2", "ch": 9, "no": 2, "type": "single", "points": 14.3, "stem": "海洋国防生产是指制造海上武器装备及其他海上防务产品的活动，其显著特点是（ ）。", "options": [{"k": "A", "t": "批量大、成本低、通用性强"}, {"k": "B", "t": "批量小、成本高、专用性强"}, {"k": "C", "t": "批量大、成本高、专用性强"}, {"k": "D", "t": "批量小、成本低、通用性强"}], "answer": "B", "exp": ""}, {"id": "9-3", "ch": 9, "no": 3, "type": "single", "points": 14.3, "stem": "“海权论”的奠基人及其1890年出版的传世名著分别是（ ）。", "options": [{"k": "A", "t": "马汉，《海权对历史的影响（1660—1783）》"}, {"k": "B", "t": "克劳塞维茨，《战争论》"}, {"k": "C", "t": "杜威，《海权与世界强权》"}, {"k": "D", "t": "马汉，《联合国海洋法公约》"}], "answer": "A", "exp": ""}, {"id": "9-4", "ch": 9, "no": 4, "type": "single", "points": 14.3, "stem": "根据1982年《海洋法公约》，“公海”是指（ ）。", "options": [{"k": "A", "t": "领海以外并邻接领海、宽度从基线量起不超过200海里的区域"}, {"k": "B", "t": "各国内水、领海、群岛水域和专属经济区以外不受任何国家主权管辖和支配的海洋部分"}, {"k": "C", "t": "国家管辖范围以外的海床、洋底及其底土"}, {"k": "D", "t": "受潮汐涨落影响的潮间带及其两侧一定范围的陆地和浅海"}], "answer": "B", "exp": ""}, {"id": "9-5", "ch": 9, "no": 5, "type": "judge", "points": 14.3, "stem": "海洋国防经济资源可分为人力资源、物力资源、财力资源、科技资源和教育资源；其中人力资源是国家海上武装力量的基础，科技资源的多寡直接影响海洋国防科技力量的强弱。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "9-6", "ch": 9, "no": 6, "type": "judge", "points": 14.3, "stem": "经过改革开放30多年发展，中国海洋科技总体水平已经领先科技发达的海洋国家10—15年，高新科技领域同样处于领先地位。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": ""}, {"id": "9-7", "ch": 9, "no": 7, "type": "judge", "points": 14.3, "stem": "当前世界海洋权益斗争呈现出新特点：对海洋的争夺和控制由过去以实现军事目的为主变为以谋求经济利益为主，由争夺战略海区和战略通道为主变为争夺岛屿、海域和海洋资源为主。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "10-1", "ch": 10, "no": 1, "type": "single", "points": 12.5, "stem": "关于产权的内涵，下列说法正确的是（ ）。", "options": [{"k": "A", "t": "产权就是财产所有权，二者完全等同"}, {"k": "B", "t": "产权的核心是财产所有权，是法定主体对财产拥有的占有权、使用权、收益权和处分权的总和"}, {"k": "C", "t": "收益权是指通过出租、出售、赠与等方式把财产权利让渡给他人的权利"}, {"k": "D", "t": "产权只包括私人产权和公共产权两种类型"}], "answer": "B", "exp": ""}, {"id": "10-2", "ch": 10, "no": 2, "type": "single", "points": 12.5, "stem": "下列不属于海域使用权基本特征的是（ ）。", "options": [{"k": "A", "t": "派生性"}, {"k": "B", "t": "从属性"}, {"k": "C", "t": "有偿性"}, {"k": "D", "t": "独立性"}], "answer": "D", "exp": ""}, {"id": "10-3", "ch": 10, "no": 3, "type": "single", "points": 12.5, "stem": "海洋经济效益评价的“五性分析法”中，用于观察海洋经济单位在一定时期内偿债能力状况的是（ ）。", "options": [{"k": "A", "t": "收益性分析"}, {"k": "B", "t": "流动性分析"}, {"k": "C", "t": "安全性分析"}, {"k": "D", "t": "成长性分析"}], "answer": "C", "exp": ""}, {"id": "10-4", "ch": 10, "no": 4, "type": "single", "points": 12.5, "stem": "在技术条件不变和其他生产要素投入水平固定的情况下，增加某一生产要素投入量所获得的边际报酬表现出先递增后递减的趋势，这一现象被称为（ ）。", "options": [{"k": "A", "t": "边际均衡原理"}, {"k": "B", "t": "边际资源报酬递减规律"}, {"k": "C", "t": "生产要素替代论"}, {"k": "D", "t": "生产要素平衡论"}], "answer": "B", "exp": ""}, {"id": "10-5", "ch": 10, "no": 5, "type": "multi", "points": 12.5, "stem": "合理界定海洋资源产权必须遵循的基本原则包括（ ）。", "options": [{"k": "A", "t": "反映一定所有制的性质和要求"}, {"k": "B", "t": "以国家政治和法律制度为依据"}, {"k": "C", "t": "效率至上原则"}, {"k": "D", "t": "公平原则"}, {"k": "E", "t": "成本最小化原则"}, {"k": "F", "t": "完全自由化原则"}], "answer": "ABCD", "exp": ""}, {"id": "10-6", "ch": 10, "no": 6, "type": "judge", "points": 12.5, "stem": "海洋国内社会劳动生产率是指一定时期内海洋生产总值与全国涉海就业人数之比；海洋国内单位能耗产出率是指一定时期内海洋生产总值与能源消耗总量之比，其中各种能源需折算成标准煤。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "10-7", "ch": 10, "no": 7, "type": "judge", "points": 12.5, "stem": "海洋经济效益评价中的因素分析法也称比重分析法，它通过计算某项经济指标中各组成部分占总体的比重来分析内容构成的变化，从而区分主要矛盾和次要矛盾。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": ""}, {"id": "10-8", "ch": 10, "no": 8, "type": "judge", "points": 12.5, "stem": "科斯定理所指的只是一种静态的、双头的博弈格局，一旦参与人增加，该方法并不能很好地解决外部性问题，因此完全采用产权经济学派的手段解决海洋资源开发利用中的市场失灵不是现实的选择。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "12-1", "ch": 12, "no": 1, "type": "single", "points": 16.6, "stem": "区域经济一体化的诸多类型中，成员国之间采取共同的关税及对外贸易政策的是（ ）。", "options": [{"k": "A", "t": "特惠关税区"}, {"k": "B", "t": "自由贸易区"}, {"k": "C", "t": "关税同盟"}, {"k": "D", "t": "共同市场"}], "answer": "C", "exp": ""}, {"id": "12-2", "ch": 12, "no": 2, "type": "single", "points": 16.6, "stem": "1994年11月16日《联合国海洋法公约》正式生效，标志着（ ）。", "options": [{"k": "A", "t": "第一次海洋分割开始"}, {"k": "B", "t": "国际海洋新秩序开始建立"}, {"k": "C", "t": "公海自由原则最终确立"}, {"k": "D", "t": "区域经济一体化浪潮兴起"}], "answer": "B", "exp": ""}, {"id": "12-3", "ch": 12, "no": 3, "type": "single", "points": 16.7, "stem": "海洋经济发展的基本特征中，从资源或空间利用角度指明了海洋经济发展与一般经济发展的区别、具有首要标识意义的是（ ）。", "options": [{"k": "A", "t": "涉海性"}, {"k": "B", "t": "经济性"}, {"k": "C", "t": "全局性"}, {"k": "D", "t": "趋势性"}], "answer": "A", "exp": ""}, {"id": "12-4", "ch": 12, "no": 4, "type": "multi", "points": 16.7, "stem": "影响海洋经济增长的主要因素包括（ ）等。", "options": [{"k": "A", "t": "海洋自然资源基础"}, {"k": "B", "t": "涉海经济基础"}, {"k": "C", "t": "涉海科技水平"}, {"k": "D", "t": "涉海人力资本"}, {"k": "E", "t": "涉海政策导向"}, {"k": "F", "t": "涉海投资"}, {"k": "G", "t": "海洋灾害保险的覆盖范围"}, {"k": "H", "t": "海洋资源价格评估的频次"}], "answer": "ABCDEF", "exp": ""}, {"id": "12-5", "ch": 12, "no": 5, "type": "judge", "points": 16.7, "stem": "从国际海洋秩序的几次变迁可以看出，每一次变迁都反映着以扩大沿海国家海洋管辖权、缩小公海范围为特征的事实，各国都在力图保护并扩大自己的海洋权益。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "对", "exp": ""}, {"id": "12-6", "ch": 12, "no": 6, "type": "judge", "points": 16.7, "stem": "海洋经济发展的涉海性是指评判海洋经济发展最终应以经济价值为基准，而不是以社会价值或自然价值为基准。（ ）", "options": [{"k": "对", "t": "对"}, {"k": "错", "t": "错"}], "answer": "错", "exp": ""}];
+    var STORAGE_KEY = "marine_econ_quiz_ch1_13_v1";
+
+    var noJsBanner = document.getElementById("noJsBanner");
+    if (noJsBanner) noJsBanner.style.display = "none";
+    document.getElementById("statsPanel").style.display = "block";
+    document.getElementById("ctrlCard").style.display = "block";
+
+    var qMap = {};
+    var chMap = {};
+    var i;
+    for (i = 0; i < CHAPTERS.length; i++) {
+      chMap[CHAPTERS[i].id] = CHAPTERS[i];
+    }
+    for (i = 0; i < QUESTIONS.length; i++) {
+      qMap[QUESTIONS[i].id] = QUESTIONS[i];
+    }
+
+    function createDefaultState() {
+      return {
+        answers: {},      // qid -> { selected: "A" | "ABCD" | "对", submitted: true, peeked: false }
+        shortState: {},   // qid -> { revealed: bool, draft: str, mark: ""|"ok"|"warn" }
+        bookmarks: {},
+        prefs: {
+          theme: "light",
+          font: 1,
+          mode: "single",
+          recite: false,
+          autoNext: false,
+          shuffle: false
+        }
+      };
+    }
+
+    function loadState() {
+      var fallback = createDefaultState();
+      try {
+        if (!window.localStorage) return fallback;
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return fallback;
+        var mergedPrefs = fallback.prefs;
+        if (parsed.prefs && typeof parsed.prefs === "object") {
+          for (var k in parsed.prefs) {
+            if (Object.prototype.hasOwnProperty.call(parsed.prefs, k)) {
+              mergedPrefs[k] = parsed.prefs[k];
+            }
+          }
+        }
+        return {
+          answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
+          shortState: parsed.shortState && typeof parsed.shortState === "object" ? parsed.shortState : {},
+          bookmarks: parsed.bookmarks && typeof parsed.bookmarks === "object" ? parsed.bookmarks : {},
+          prefs: mergedPrefs
+        };
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+      } catch (e) {}
+    }
+
+    var state = loadState();
+    var activeCh = "all";
+    var activeFilter = "all";
+    var currentIndex = 0;
+    var shuffleOrder = {};
+    var viewIds = [];
+    var toastTimer = null;
+    var autoNextTimer = null;
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function showToast(msg) {
+      var el = byId("toast");
+      el.textContent = msg;
+      el.className = "toast show";
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.className = "toast";
+      }, 1650);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function textToParagraphs(str) {
+      var lines = String(str == null ? "" : str).split("\n");
+      var out = [];
+      for (var idx = 0; idx < lines.length; idx++) {
+        var trimmed = lines[idx].replace(/^\s+|\s+$/g, "");
+        if (trimmed) out.push("<p>" + escapeHtml(trimmed) + "</p>");
+      }
+      return out.join("");
+    }
+
+    function sortLetters(str) {
+      var arr = String(str || "").split("");
+      arr.sort();
+      return arr.join("");
+    }
+
+    function getStatus(q) {
+      if (q.type === "short") {
+        var ss = state.shortState[q.id];
+        if (!ss || !ss.mark) return "todo";
+        return ss.mark;
+      }
+      var rec = state.answers[q.id];
+      if (!rec || !rec.submitted || rec.peeked) return "todo";
+      if (q.type === "multi") {
+        var sel = sortLetters(rec.selected);
+        var cor = sortLetters(q.answer);
+        if (sel === cor) return "ok";
+        // check if partial (all selected are in correct answer)
+        var allIn = sel.length > 0;
+        for (var j = 0; j < sel.length; j++) {
+          if (cor.indexOf(sel.charAt(j)) < 0) {
+            allIn = false;
+            break;
+          }
+        }
+        return allIn ? "warn" : "bad";
+      }
+      return rec.selected === q.answer ? "ok" : "bad";
+    }
+
+    function hasShortInBank() {
+      for (var j = 0; j < QUESTIONS.length; j++) {
+        if (QUESTIONS[j].type === "short") return true;
+      }
+      return false;
+    }
+
+    function rebuildShuffle() {
+      var ids = [];
+      var j, tmp, r;
+      for (j = 0; j < QUESTIONS.length; j++) ids.push(QUESTIONS[j].id);
+      for (j = ids.length - 1; j > 0; j--) {
+        r = Math.floor(Math.random() * (j + 1));
+        tmp = ids[j];
+        ids[j] = ids[r];
+        ids[r] = tmp;
+      }
+      shuffleOrder = {};
+      for (j = 0; j < ids.length; j++) shuffleOrder[ids[j]] = j;
+    }
+
+    if (state.prefs.shuffle) rebuildShuffle();
+
+    function getChapterQuestions(chVal) {
+      var list = [];
+      for (var j = 0; j < QUESTIONS.length; j++) {
+        var q = QUESTIONS[j];
+        if (chVal === "all" || String(q.ch) === String(chVal)) {
+          list.push(q);
+        }
+      }
+      return list;
+    }
+
+    function refreshViewIds() {
+      var base = getChapterQuestions(activeCh);
+      var out = [];
+      for (var j = 0; j < base.length; j++) {
+        var q = base[j];
+        var st = getStatus(q);
+        if (activeFilter === "single" && q.type !== "single") continue;
+        if (activeFilter === "multi" && q.type !== "multi") continue;
+        if (activeFilter === "judge" && q.type !== "judge") continue;
+        if (activeFilter === "short" && q.type !== "short") continue;
+        if (activeFilter === "todo" && st !== "todo") continue;
+        if (activeFilter === "wrong" && st !== "bad" && st !== "warn") continue;
+        if (activeFilter === "star" && !state.bookmarks[q.id]) continue;
+        out.push(q);
+      }
+      if (state.prefs.shuffle && out.length > 1) {
+        out.sort(function (a, b) {
+          var oa = shuffleOrder[a.id] != null ? shuffleOrder[a.id] : 9999;
+          var ob = shuffleOrder[b.id] != null ? shuffleOrder[b.id] : 9999;
+          return oa - ob;
+        });
+      }
+      viewIds = [];
+      for (j = 0; j < out.length; j++) viewIds.push(out[j].id);
+      if (currentIndex >= viewIds.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = 0;
+      return out;
+    }
+
+    function getViewQuestions() {
+      var out = [];
+      for (var j = 0; j < viewIds.length; j++) {
+        var q = qMap[viewIds[j]];
+        if (q) out.push(q);
+      }
+      return out;
+    }
+
+    function applyPrefs() {
+      document.documentElement.setAttribute("data-theme", state.prefs.theme === "dark" ? "dark" : "light");
+      byId("btnTheme").textContent = state.prefs.theme === "dark" ? "浅色" : "深色";
+
+      var scales = [0.92, 1, 1.12];
+      var labels = ["A-", "A", "A+"];
+      var fIdx = state.prefs.font;
+      if (fIdx !== 0 && fIdx !== 1 && fIdx !== 2) fIdx = 1;
+      document.documentElement.style.setProperty("--font-scale", String(scales[fIdx]));
+      byId("btnFont").textContent = labels[fIdx];
+
+      byId("btnRecite").className = "tool-btn" + (state.prefs.recite ? " active" : "");
+      byId("btnRecite").textContent = state.prefs.recite ? "背题中" : "背题";
+      byId("btnShuffle").className = "tool-btn" + (state.prefs.shuffle ? " active" : "");
+      byId("btnAutoNext").className = "tool-btn" + (state.prefs.autoNext ? " active" : "");
+
+      var modeBtns = byId("modeSeg").getElementsByTagName("button");
+      for (var j = 0; j < modeBtns.length; j++) {
+        var m = modeBtns[j].getAttribute("data-mode");
+        modeBtns[j].className = m === state.prefs.mode ? "active" : "";
+      }
+
+      var isSingle = state.prefs.mode === "single";
+      byId("bottomNav").style.display = isSingle ? "block" : "none";
+      byId("fabSheet").style.display = isSingle ? "none" : "inline-flex";
+      byId("btnAutoNext").style.display = isSingle ? "inline-flex" : "none";
+    }
+
+    function renderStats() {
+      var total = QUESTIONS.length;
+      var done = 0, objDone = 0, objOk = 0, wrong = 0, starred = 0;
+      for (var j = 0; j < QUESTIONS.length; j++) {
+        var q = QUESTIONS[j];
+        var st = getStatus(q);
+        if (st !== "todo") done++;
+        if (q.type !== "short" && st !== "todo") {
+          objDone++;
+          if (st === "ok") objOk++;
+        }
+        if (st === "bad" || st === "warn") wrong++;
+        if (state.bookmarks[q.id]) starred++;
+      }
+      byId("statDone").textContent = done + " / " + total;
+      byId("statAcc").textContent = objDone > 0 ? Math.round((objOk / objDone) * 100) + "% (" + objOk + "/" + objDone + ")" : "--";
+      byId("statWrong").textContent = String(wrong);
+      byId("statStar").textContent = String(starred);
+      byId("progressFill").style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + "%";
+    }
+
+    function renderChaptersAndFilters() {
+      var chHtml = ['<button type="button" class="ch-tab' + (activeCh === "all" ? " active" : "") + '" data-ch="all">全部<span class="tab-cnt">(' + QUESTIONS.length + ')</span></button>'];
+      for (var j = 0; j < CHAPTERS.length; j++) {
+        var ch = CHAPTERS[j];
+        chHtml.push('<button type="button" class="ch-tab' + (String(activeCh) === String(ch.id) ? " active" : "") + '" data-ch="' + ch.id + '">' + escapeHtml(ch.short) + '<span class="tab-cnt">(' + ch.count + ')</span></button>');
+      }
+      byId("chapterTabs").innerHTML = chHtml.join("");
+
+      var base = getChapterQuestions(activeCh);
+      var cSingle = 0, cMulti = 0, cJudge = 0, cShort = 0, cTodo = 0, cWrong = 0, cStar = 0;
+      for (j = 0; j < base.length; j++) {
+        var q = base[j];
+        var st = getStatus(q);
+        if (q.type === "single") cSingle++;
+        else if (q.type === "multi") cMulti++;
+        else if (q.type === "judge") cJudge++;
+        else cShort++;
+        if (st === "todo") cTodo++;
+        if (st === "bad" || st === "warn") cWrong++;
+        if (state.bookmarks[q.id]) cStar++;
+      }
+
+      var filters = [
+        { k: "all", label: "全部 (" + base.length + ")" },
+        { k: "single", label: "单选 (" + cSingle + ")" },
+        { k: "multi", label: "多选 (" + cMulti + ")" },
+        { k: "judge", label: "判断 (" + cJudge + ")" }
+      ];
+      if (hasShortInBank()) {
+        filters.push({ k: "short", label: "大题 (" + cShort + ")" });
+      }
+      filters.push({ k: "todo", label: "未作答 (" + cTodo + ")" });
+      filters.push({ k: "wrong", label: "错题 (" + cWrong + ")" });
+      filters.push({ k: "star", label: "收藏 (" + cStar + ")" });
+
+      var fHtml = [];
+      for (j = 0; j < filters.length; j++) {
+        fHtml.push('<button type="button" class="chip' + (activeFilter === filters[j].k ? " active" : "") + '" data-filter="' + filters[j].k + '">' + filters[j].label + '</button>');
+      }
+      byId("filterChips").innerHTML = fHtml.join("");
+    }
+
+    function buildQuestionCardHtml(q) {
+      var ch = chMap[q.ch];
+      var isStar = !!state.bookmarks[q.id];
+      var recite = !!state.prefs.recite;
+      var tLabel = q.type === "single" ? "单选题" : (q.type === "multi" ? "多选题" : (q.type === "judge" ? "判断题" : "简答题"));
+      var tCls = "badge-type" + (q.type === "single" ? "" : " " + q.type);
+
+      var h = [];
+      h.push('<article class="q-card" data-card="' + q.id + '">');
+      h.push('<div class="q-head">');
+      h.push('<div class="q-badges">');
+      h.push('<span class="q-num">第 ' + q.no + ' 题</span>');
+      h.push('<span class="badge badge-ch">' + escapeHtml(ch.short) + '</span>');
+      h.push('<span class="badge ' + tCls + '">' + tLabel + '</span>');
+      h.push('</div>');
+      h.push('<div class="q-head-right">');
+      h.push('<span class="q-pts">' + q.points + ' 分</span>');
+      h.push('<button type="button" class="star-btn' + (isStar ? " active" : "") + '" data-star="' + q.id + '" title="' + (isStar ? "取消收藏" : "收藏本题") + '" aria-label="收藏">' + (isStar ? "★" : "☆") + '</button>');
+      h.push('</div></div>');
+      h.push('<div class="q-stem">' + escapeHtml(q.stem) + '</div>');
+
+      if (q.type === "single" || q.type === "judge") {
+        var rec = state.answers[q.id];
+        var picked = rec && rec.submitted ? rec.selected : null;
+        var locked = !!picked || recite;
+        var listCls = q.type === "judge" ? "opt-list judge-grid" : "opt-list";
+        h.push('<div class="' + listCls + '">');
+        for (var j = 0; j < q.options.length; j++) {
+          var o = q.options[j];
+          var cls = "opt-btn";
+          var tag = "";
+          if (locked) {
+            cls += " locked";
+            if (o.k === q.answer) {
+              cls += " is-correct";
+              tag = '<span class="opt-tag">' + (picked === o.k ? "✓ 正确" : "✓ 答案") + '</span>';
+            } else if (picked === o.k) {
+              cls += " is-wrong";
+              tag = '<span class="opt-tag">✗ 你的选择</span>';
+            }
+          }
+          var keyHtml = q.type === "judge" ? "" : '<span class="opt-key">' + escapeHtml(o.k) + '</span>';
+          h.push('<button type="button" class="' + cls + '" data-qid="' + q.id + '" data-opt="' + escapeHtml(o.k) + '"' + (locked ? ' aria-disabled="true"' : '') + '>');
+          h.push(keyHtml + '<span class="opt-text">' + escapeHtml(o.t) + '</span>' + tag + '</button>');
+        }
+        h.push('</div>');
+
+        if (locked) {
+          if (picked) {
+            var ok = picked === q.answer;
+            h.push('<div class="result-banner ' + (ok ? "ok" : "bad") + '">');
+            h.push('<div class="result-content"><div class="result-main">' + (ok ? "回答正确！正确答案：" : "回答错误！正确答案：") + escapeHtml(q.answer) + '</div>');
+            h.push('<div class="result-meta">你的选择：' + escapeHtml(picked) + '</div></div>');
+            h.push('<button type="button" class="btn btn-sm" data-redo="' + q.id + '">重做本题</button>');
+            h.push('</div>');
+          } else {
+            h.push('<div class="result-banner recite"><div class="result-content"><div class="result-main">背题模式 · 正确答案：' + escapeHtml(q.answer) + '</div></div></div>');
+          }
+          if (q.exp) {
+            h.push('<div class="exp-box"><strong>答案解析：</strong>' + escapeHtml(q.exp) + '</div>');
+          }
+        }
+      } else if (q.type === "multi") {
+        var mrec = state.answers[q.id] || { selected: "", submitted: false, peeked: false };
+        var mSel = sortLetters(mrec.selected);
+        var mCor = sortLetters(q.answer);
+        var mLocked = !!mrec.submitted || recite;
+
+        h.push('<div class="opt-list">');
+        for (j = 0; j < q.options.length; j++) {
+          var mo = q.options[j];
+          var inSel = mSel.indexOf(mo.k) >= 0;
+          var inCor = mCor.indexOf(mo.k) >= 0;
+          var mcls = "opt-btn";
+          var mtag = "";
+          if (!mLocked) {
+            if (inSel) mcls += " is-selected";
+          } else {
+            mcls += " locked";
+            if (recite || mrec.peeked) {
+              if (inCor) {
+                mcls += " is-correct";
+                mtag = '<span class="opt-tag">✓ 正确选项</span>';
+              }
+            } else {
+              if (inSel && inCor) {
+                mcls += " is-correct";
+                mtag = '<span class="opt-tag">✓ 选对</span>';
+              } else if (!inSel && inCor) {
+                mcls += " is-missed";
+                mtag = '<span class="opt-tag">! 漏选</span>';
+              } else if (inSel && !inCor) {
+                mcls += " is-wrong";
+                mtag = '<span class="opt-tag">✗ 错选</span>';
+              }
+            }
+          }
+          h.push('<button type="button" class="' + mcls + '" data-qid="' + q.id + '" data-opt="' + escapeHtml(mo.k) + '"' + (mLocked ? ' aria-disabled="true"' : '') + '>');
+          h.push('<span class="opt-key">' + escapeHtml(mo.k) + '</span>');
+          h.push('<span class="opt-text">' + escapeHtml(mo.t) + '</span>');
+          h.push(mtag + '</button>');
+        }
+        h.push('</div>');
+
+        if (!mLocked) {
+          h.push('<div class="multi-bar">');
+          h.push('<span class="multi-hint">已选：' + (mSel ? mSel : "暂未选择") + '（多选题，选完点提交）</span>');
+          h.push('<div class="multi-btns">');
+          h.push('<button type="button" class="btn btn-sm" data-peek="' + q.id + '">显示答案</button>');
+          h.push('<button type="button" class="btn btn-primary btn-sm" data-submit-multi="' + q.id + '"' + (mSel ? '' : ' disabled') + '>提交答案</button>');
+          h.push('</div></div>');
+        } else {
+          if (recite || mrec.peeked) {
+            h.push('<div class="result-banner recite">');
+            h.push('<div class="result-content"><div class="result-main">' + (recite ? "背题模式" : "已查看答案") + ' · 正确答案：' + escapeHtml(mCor) + '</div></div>');
+            if (!recite && mrec.peeked) {
+              h.push('<button type="button" class="btn btn-sm" data-redo="' + q.id + '">收起并作答</button>');
+            }
+            h.push('</div>');
+          } else {
+            var mst = getStatus(q);
+            var bCls = mst === "ok" ? "ok" : (mst === "warn" ? "partial" : "bad");
+            var bTitle = mst === "ok" ? "完全正确！正确答案：" : (mst === "warn" ? "漏选了部分正确项！正确答案：" : "有错选！正确答案：");
+            h.push('<div class="result-banner ' + bCls + '">');
+            h.push('<div class="result-content"><div class="result-main">' + bTitle + escapeHtml(mCor) + '</div>');
+            h.push('<div class="result-meta">你的选择：' + escapeHtml(mSel) + '</div></div>');
+            h.push('<button type="button" class="btn btn-sm" data-redo="' + q.id + '">重做本题</button>');
+            h.push('</div>');
+          }
+          if (q.exp) {
+            h.push('<div class="exp-box"><strong>答案解析：</strong>' + escapeHtml(q.exp) + '</div>');
+          }
+        }
+      } else {
+        // Short-answer template
+        var ss = state.shortState[q.id] || { revealed: false, draft: "", mark: "" };
+        var showAns = !!ss.revealed || recite;
+        h.push('<label class="draft-label" for="draft-' + q.id + '">作答草稿（自动保存）：</label>');
+        h.push('<textarea class="draft-box" id="draft-' + q.id + '" data-draft="' + q.id + '" placeholder="先写下关键词或思路...">' + escapeHtml(ss.draft || "") + '</textarea>');
+        h.push('<div class="short-actions">');
+        h.push('<button type="button" class="btn btn-primary" data-toggle-short="' + q.id + '">' + (showAns ? "隐藏参考答案" : "显示参考答案") + '</button>');
+        h.push('</div>');
+        if (showAns) {
+          h.push('<div class="ans-box ref-box"><div class="ans-label">参考答案</div><div class="ans-body">' + textToParagraphs(q.refAnswer || "") + '</div></div>');
+        }
+      }
+
+      h.push('</article>');
+      return h.join("");
+    }
+
+    function renderQuiz(scrollToTop) {
+      var list = getViewQuestions();
+      var area = byId("quizArea");
+      if (list.length === 0) {
+        area.innerHTML = '<div class="empty-state"><h3>当前筛选下没有题目</h3><p>换一个筛选条件或章节试试看。</p><button type="button" class="btn btn-primary btn-sm" id="btnResetFilter">查看全部题目</button></div>';
+        byId("navPos").textContent = "0 / 0";
+        byId("btnPrev").disabled = true;
+        byId("btnNext").disabled = true;
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = list.length - 1;
+      if (currentIndex < 0) currentIndex = 0;
+
+      if (state.prefs.mode === "single") {
+        area.innerHTML = buildQuestionCardHtml(list[currentIndex]);
+        byId("navPos").textContent = (currentIndex + 1) + " / " + list.length;
+        byId("btnPrev").disabled = currentIndex === 0;
+        byId("btnNext").disabled = currentIndex === list.length - 1;
+        if (scrollToTop) window.scrollTo(0, 0);
+      } else {
+        var html = [];
+        var lastCh = null;
+        for (var j = 0; j < list.length; j++) {
+          var q = list[j];
+          if (!state.prefs.shuffle && q.ch !== lastCh) {
+            lastCh = q.ch;
+            var ch = chMap[q.ch];
+            html.push('<div class="ch-header"><h2>' + escapeHtml(ch.title) + '</h2><span>' + ch.count + ' 题</span></div>');
+          }
+          html.push(buildQuestionCardHtml(q));
+        }
+        area.innerHTML = html.join("");
+      }
+    }
+
+    function renderSheet() {
+      var list = getViewQuestions();
+      var t = activeCh === "all" ? "答题卡（全部章节" : "答题卡（" + chMap[activeCh].short;
+      t += " · " + list.length + " 题）";
+      byId("sheetTitle").textContent = t;
+      var cells = [];
+      for (var j = 0; j < list.length; j++) {
+        var q = list[j];
+        var st = getStatus(q);
+        var cls = "sheet-cell";
+        if (st !== "todo") cls += " " + st;
+        if (state.prefs.mode === "single" && j === currentIndex) cls += " current";
+        var tShort = q.type === "single" ? "单" : (q.type === "multi" ? "多" : (q.type === "judge" ? "判" : "简"));
+        var chNum = q.ch === 10 ? "10-11" : (q.ch === 12 ? "12-13" : String(q.ch));
+        cells.push('<button type="button" class="' + cls + '" data-jump="' + j + '">' + (j + 1) + '<small>' + chNum + '·' + tShort + '</small></button>');
+      }
+      byId("sheetGrid").innerHTML = cells.join("");
+    }
+
+    function renderAll(rebuildView, scrollToTop) {
+      applyPrefs();
+      if (rebuildView) refreshViewIds();
+      renderStats();
+      renderChaptersAndFilters();
+      renderQuiz(scrollToTop);
+      if (byId("sheetBackdrop").className.indexOf("open") >= 0) renderSheet();
+    }
+
+    function openConfirm(title, msg, onOk) {
+      byId("confirmTitle").textContent = title;
+      byId("confirmMsg").textContent = msg;
+      byId("confirmBackdrop").className = "backdrop open";
+      byId("btnConfirmOk").onclick = function () {
+        byId("confirmBackdrop").className = "backdrop";
+        if (onOk) onOk();
+      };
+    }
+
+    function findClosestAttr(el, attr) {
+      while (el && el !== document) {
+        if (el.getAttribute && el.getAttribute(attr) !== null) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    function openSheet() {
+      renderSheet();
+      byId("sheetBackdrop").className = "backdrop open";
+    }
+
+    function closeSheet() {
+      byId("sheetBackdrop").className = "backdrop";
+    }
+
+    // Top controls
+    byId("btnRecite").onclick = function () {
+      state.prefs.recite = !state.prefs.recite;
+      saveState();
+      renderAll(false, false);
+      showToast(state.prefs.recite ? "已开启背题模式" : "已关闭背题模式");
+    };
+
+    byId("btnShuffle").onclick = function () {
+      state.prefs.shuffle = !state.prefs.shuffle;
+      if (state.prefs.shuffle) rebuildShuffle();
+      saveState();
+      currentIndex = 0;
+      renderAll(true, true);
+      showToast(state.prefs.shuffle ? "已随机打乱题目顺序" : "已恢复原章节顺序");
+    };
+
+    byId("btnAutoNext").onclick = function () {
+      state.prefs.autoNext = !state.prefs.autoNext;
+      saveState();
+      applyPrefs();
+      showToast(state.prefs.autoNext ? "单选/判断答对后自动跳到下一题" : "已关闭自动下一题");
+    };
+
+    byId("btnFont").onclick = function () {
+      state.prefs.font = (state.prefs.font + 1) % 3;
+      saveState();
+      applyPrefs();
+    };
+
+    byId("btnTheme").onclick = function () {
+      state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyPrefs();
+    };
+
+    byId("btnReset").onclick = function () {
+      openConfirm(
+        "重置全部作答进度？",
+        "将清空所有单选、多选与判断题的作答记录（收藏保留），此操作不可撤销。",
+        function () {
+          state.answers = {};
+          state.shortState = {};
+          saveState();
+          currentIndex = 0;
+          renderAll(true, true);
+          showToast("已清空作答进度");
+        }
+      );
+    };
+
+    byId("btnConfirmCancel").onclick = function () {
+      byId("confirmBackdrop").className = "backdrop";
+    };
+
+    byId("chapterTabs").onclick = function (e) {
+      var btn = findClosestAttr(e.target || e.srcElement, "data-ch");
+      if (!btn) return;
+      var v = btn.getAttribute("data-ch");
+      activeCh = v === "all" ? "all" : parseInt(v, 10);
+      currentIndex = 0;
+      renderAll(true, true);
+    };
+
+    byId("filterChips").onclick = function (e) {
+      var btn = findClosestAttr(e.target || e.srcElement, "data-filter");
+      if (!btn) return;
+      activeFilter = btn.getAttribute("data-filter");
+      currentIndex = 0;
+      renderAll(true, true);
+    };
+
+    byId("modeSeg").onclick = function (e) {
+      var btn = findClosestAttr(e.target || e.srcElement, "data-mode");
+      if (!btn) return;
+      state.prefs.mode = btn.getAttribute("data-mode");
+      saveState();
+      renderAll(false, false);
+    };
+
+    byId("btnPrev").onclick = function () {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuiz(true);
+      }
+    };
+
+    byId("btnNext").onclick = function () {
+      if (currentIndex < viewIds.length - 1) {
+        currentIndex++;
+        renderQuiz(true);
+      }
+    };
+
+    byId("btnOpenSheet").onclick = openSheet;
+    byId("fabSheet").onclick = openSheet;
+    byId("btnCloseSheet").onclick = closeSheet;
+    byId("sheetBackdrop").onclick = function (e) {
+      if ((e.target || e.srcElement) === byId("sheetBackdrop")) closeSheet();
+    };
+    byId("confirmBackdrop").onclick = function (e) {
+      if ((e.target || e.srcElement) === byId("confirmBackdrop")) byId("confirmBackdrop").className = "backdrop";
+    };
+
+    byId("sheetGrid").onclick = function (e) {
+      var btn = findClosestAttr(e.target || e.srcElement, "data-jump");
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute("data-jump"), 10);
+      closeSheet();
+      if (state.prefs.mode === "single") {
+        currentIndex = idx;
+        renderQuiz(true);
+      } else {
+        var qid = viewIds[idx];
+        var card = document.querySelector('[data-card="' + qid + '"]');
+        if (card && card.scrollIntoView) {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    };
+
+    byId("quizArea").onclick = function (e) {
+      var target = e.target || e.srcElement;
+
+      if (target && target.id === "btnResetFilter") {
+        activeCh = "all";
+        activeFilter = "all";
+        currentIndex = 0;
+        renderAll(true, true);
+        return;
+      }
+
+      var starBtn = findClosestAttr(target, "data-star");
+      if (starBtn) {
+        var sqid = starBtn.getAttribute("data-star");
+        if (state.bookmarks[sqid]) {
+          delete state.bookmarks[sqid];
+          showToast("已取消收藏");
+        } else {
+          state.bookmarks[sqid] = true;
+          showToast("已加入收藏");
+        }
+        saveState();
+        renderAll(false, false);
+        return;
+      }
+
+      var redoBtn = findClosestAttr(target, "data-redo");
+      if (redoBtn) {
+        delete state.answers[redoBtn.getAttribute("data-redo")];
+        saveState();
+        renderAll(false, false);
+        return;
+      }
+
+      var peekBtn = findClosestAttr(target, "data-peek");
+      if (peekBtn) {
+        var pqid = peekBtn.getAttribute("data-peek");
+        state.answers[pqid] = { selected: "", submitted: true, peeked: true };
+        saveState();
+        renderAll(false, false);
+        return;
+      }
+
+      var submitBtn = findClosestAttr(target, "data-submit-multi");
+      if (submitBtn) {
+        if (submitBtn.disabled) return;
+        var mqid = submitBtn.getAttribute("data-submit-multi");
+        var rec = state.answers[mqid];
+        if (!rec || !rec.selected) return;
+        rec.submitted = true;
+        rec.peeked = false;
+        saveState();
+        renderAll(false, false);
+        return;
+      }
+
+      var optBtn = findClosestAttr(target, "data-opt");
+      if (optBtn) {
+        if (optBtn.className.indexOf("locked") >= 0) return;
+        var qid = optBtn.getAttribute("data-qid");
+        var optK = optBtn.getAttribute("data-opt");
+        var q = qMap[qid];
+        if (!q) return;
+
+        if (q.type === "multi") {
+          var prev = state.answers[qid] || { selected: "", submitted: false, peeked: false };
+          if (prev.submitted) return;
+          var cur = prev.selected || "";
+          if (cur.indexOf(optK) >= 0) {
+            cur = cur.replace(optK, "");
+          } else {
+            cur += optK;
+          }
+          state.answers[qid] = { selected: sortLetters(cur), submitted: false, peeked: false };
+          saveState();
+          renderAll(false, false);
+          return;
+        }
+
+        // single or judge: instant grading
+        state.answers[qid] = { selected: optK, submitted: true, peeked: false };
+        saveState();
+        renderAll(false, false);
+        if (autoNextTimer) clearTimeout(autoNextTimer);
+        if (state.prefs.mode === "single" && state.prefs.autoNext && optK === q.answer && currentIndex < viewIds.length - 1) {
+          autoNextTimer = setTimeout(function () {
+            if (currentIndex < viewIds.length - 1) {
+              currentIndex++;
+              renderQuiz(true);
+            }
+          }, 680);
+        }
+        return;
+      }
+
+      var toggleBtn = findClosestAttr(target, "data-toggle-short");
+      if (toggleBtn) {
+        var tqid = toggleBtn.getAttribute("data-toggle-short");
+        if (!state.shortState[tqid]) state.shortState[tqid] = { revealed: false, draft: "", mark: "" };
+        if (state.prefs.recite) return;
+        state.shortState[tqid].revealed = !state.shortState[tqid].revealed;
+        saveState();
+        renderAll(false, false);
+        return;
+      }
+    };
+
+    byId("quizArea").oninput = function (e) {
+      var target = e.target || e.srcElement;
+      if (!target || !target.getAttribute) return;
+      var dqid = target.getAttribute("data-draft");
+      if (!dqid) return;
+      if (!state.shortState[dqid]) state.shortState[dqid] = { revealed: false, draft: "", mark: "" };
+      state.shortState[dqid].draft = target.value;
+      saveState();
+    };
+
+    // Keyboard shortcuts (desktop)
+    document.onkeydown = function (e) {
+      e = e || window.event;
+      var target = e.target || e.srcElement;
+      var tag = target && target.tagName ? target.tagName.toUpperCase() : "";
+      if (tag === "TEXTAREA" || tag === "INPUT") return;
+      if (state.prefs.mode !== "single") return;
+      if (byId("sheetBackdrop").className.indexOf("open") >= 0) {
+        if (e.keyCode === 27) closeSheet();
+        return;
+      }
+      if (viewIds.length === 0) return;
+      var q = qMap[viewIds[currentIndex]];
+      if (!q) return;
+
+      if (e.keyCode === 37) {
+        if (currentIndex > 0) { currentIndex--; renderQuiz(true); }
+      } else if (e.keyCode === 39) {
+        if (currentIndex < viewIds.length - 1) { currentIndex++; renderQuiz(true); }
+      } else if (e.key === "s" || e.key === "S") {
+        var sb = document.querySelector('[data-star="' + q.id + '"]');
+        if (sb) sb.click();
+      } else if (q.type === "multi" && e.keyCode === 13) {
+        var sub = document.querySelector('[data-submit-multi="' + q.id + '"]');
+        if (sub && !sub.disabled) sub.click();
+      } else if (q.type === "judge") {
+        var jk = (e.key === "1" || e.key === "a" || e.key === "A") ? "对" : ((e.key === "2" || e.key === "b" || e.key === "B") ? "错" : null);
+        if (jk) {
+          var jb = document.querySelector('[data-qid="' + q.id + '"][data-opt="' + jk + '"]');
+          if (jb && jb.className.indexOf("locked") < 0) jb.click();
+        }
+      } else if (q.type === "single" || q.type === "multi") {
+        var idxMap = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E", "6": "F", "7": "G", "8": "H" };
+        var k = idxMap[e.key] || (e.key && e.key.length === 1 && "abcdefghABCDEFGH".indexOf(e.key) >= 0 ? e.key.toUpperCase() : null);
+        if (k) {
+          var ob = document.querySelector('[data-qid="' + q.id + '"][data-opt="' + k + '"]');
+          if (ob && ob.className.indexOf("locked") < 0) ob.click();
+        }
+      }
+    };
+
+    renderAll(true, false);
+  } catch (err) {
+    var host = document.getElementById("jsErrorHost");
+    if (host) {
+      host.innerHTML = '<div class="js-error-banner"><strong>脚本运行异常：</strong>' + String(err && err.message ? err.message : err) + '。下方静态题库仍可正常点击查看答案。</div>';
+    }
+  }
+})();
+</script>
+</body>
+</html>
